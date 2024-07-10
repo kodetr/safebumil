@@ -29,7 +29,7 @@ class KehamilanPage extends GetView<KehamilanController> {
             //   onPressed: () async {
             //     showLoaderDialog(context, 'Load');
             //     await controller.saveKehamilanToSQLite(
-            //         context, await controller.fetchKehamilanFromServer());
+            //         await controller.fetchKehamilanFromServer());
 
             //     controller.isLoading.value = false;
             //     CustomSnackBar.showToast(context, "Load data berhasil");

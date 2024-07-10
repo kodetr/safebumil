@@ -259,6 +259,7 @@ class PasienController extends GetxController with CacheManager {
           'pernikahan_ke': item['pernikahan_ke'],
         }),
       );
+
       print(response.body);
       if (response.statusCode == 200) {
         SmartDialog.dismiss();

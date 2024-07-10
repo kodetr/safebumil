@@ -6,6 +6,7 @@ import 'package:app/core/shared/pref_pasien.dart';
 import 'package:app/core/util/cache_manager.dart';
 import 'package:app/features/kehamilan/models/kehamilan.dart';
 import 'package:app/theme/snackbar.dart';
+import 'package:dartz/dartz_unsafe.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:sqflite/sqflite.dart';
@@ -198,8 +199,7 @@ class KehamilanController extends GetxController with CacheManager {
     // }
   }
 
-  Future<void> saveKehamilanToSQLite(
-      BuildContext context, List<Kehamilan> data) async {
+  Future<void> saveKehamilanToSQLite(List<Kehamilan> data) async {
     Database db = await database.db;
     await db.transaction((txn) async {
       // Hapus data yang ada
@@ -250,7 +250,7 @@ class KehamilanController extends GetxController with CacheManager {
   Future<void> saveKehamilanToServer(BuildContext context) async {
     isLoading.value = true;
     Database db = await database.db;
-    List<Map<String, dynamic>> data = await db.query("tbl_kehamilan",
+    List<Map<String, dynamic>> localList = await db.query("tbl_kehamilan",
         where: 'pasien_id=?', whereArgs: [await PrefPasien.readIDPasien()]);
 
     // final baseURL = Uri.parse(Api.kehamilan);
@@ -266,84 +266,260 @@ class KehamilanController extends GetxController with CacheManager {
     //   print(jsonData);
     // }
 
+    // try {
+    //   final responsePasien = await http.get(
+    //     baseURL,
+    //     headers: {
+    //       'Content-Type': 'application/json',
+    //       'Accept': 'application/json',
+    //       'Authorization': 'Bearer $token',
+    //     },
+    //   );
+
+    // final List<dynamic> jsonDataPasien =
+    //     jsonDecode(responsePasien.body)['data'];
+
+    // final List<dynamic> dataAll = [];
+
+    // for (var item in data) {
+    //   print('ID Lokal : ${item['id']}');
+
+    //   for (var element in jsonDataPasien) {
+    //     print('ID Server : ${element['id']}');
+    //   }
+
+    // bool dataExists =
+    //     jsonDataPasien.any((localItem) => localItem['id'] == item['id']);
+
+    //   if (!dataExists) {
+    //     // update
+    //     // print(item['nama']);
+    //     //   print('data sudah ada!');
+    //     //   break;
+    //     // } else {
+    //     // dataAll.add(item);
+    //     print('data belum ada!');
+    //     // break;
+
+    //       }
+    //     }
+
+    // for (var item in dataAll) {
+
+    // for (var item in data) {
+    //   http.Response response = await http.post(
+    //     baseURL,
+    //     headers: {
+    //       'Content-Type': 'application/json',
+    //       'Accept': 'application/json',
+    //       'Authorization': 'Bearer $token',
+    //     },
+    //     // body: jsonEncode(item),
+    //     body: jsonEncode({
+    //       'pasien_id': await PrefPasien.readIDPasien(),
+    //       // 'pasien_id': item['pasien_id'].toString(),
+    //       'hpht': item['hpht'].toString(),
+    //       'hpl': item['hpl'].toString(),
+    //       'usia_ibu': item['usia_ibu'].toString(),
+    //       'riwayat_persalinan': item['riwayat_persalinan'].toString(),
+    //       'riwayat_komplikasi_persalinan':
+    //           jsonDecode(item['riwayat_komplikasi_persalinan']),
+    //       'riwayat_penyakit': jsonDecode(item['riwayat_penyakit']),
+    //       'riwayat_penyakit_keluarga':
+    //           jsonDecode(item['riwayat_penyakit_keluarga']),
+    //       'riwayat_perilaku_resiko':
+    //           jsonDecode(item['riwayat_perilaku_resiko']),
+    //       'bb_sebelum_hamil': item['bb_sebelum_hamil'].toString(),
+    //       'tb': item['tb'].toString(),
+    //       'imt': item['imt'].toString(),
+    //       'persalinan': item['persalinan'].toString(),
+    //       'kehamilan': item['kehamilan'].toString(),
+    //       'keguguran': item['keguguran'].toString(),
+    //       'anak_hidup': item['anak_hidup'].toString(),
+    //       'resiko_kehamilan': 'rendah',
+    //       'jarak_kehamilan': item['jarak_kehamilan'].toString(), // tahun
+    //       'jarak_kehamilan_bulan': item['jarak_kehamilan_bulan'],
+    //       // 'pernah_operasi_sesar': item['pernah_operasi_sesar'].toString(),
+    //       // 'pernah_gagal_melahirkan':
+    //       //     item['pernah_gagal_melahirkan'].toString(),
+    //       'lahir': item['lahir'].toString(),
+    //       'abortus': item['abortus'].toString(),
+    //     }),
+    //   );
+
+    //   if (response.statusCode == 200) {
+    //     print('Data berhasil terkirim ke server.');
+    //     CustomSnackBar.showToast(context, "Data berhasil sync");
+    //   }
+    //   print(response.statusCode);
+    //   print(response.body);
+    // }
+    // }
+    // }
+
+    //----------------------------------------
     try {
-      // final responsePasien = await http.get(
-      //   baseURL,
-      //   headers: {
-      //     'Content-Type': 'application/json',
-      //     'Accept': 'application/json',
-      //     'Authorization': 'Bearer $token',
-      //   },
-      // );
+      List<Map<String, dynamic>> serverList =
+          await fetchDataFromServer(baseURL, token!);
 
-      // final List<dynamic> jsonDataPasien =
-      //     jsonDecode(responsePasien.body)['data'];
-
-      // final List<dynamic> dataAll = [];
-
-      // for (var item in data) {
-      //   bool dataExists =
-      //       jsonDataPasien.any((localItem) => localItem['id'] == item['id']);
-      //   if (dataExists) {
-      //     // update
-      //     // print(item['nama']);
-      //   } else {
-      //     dataAll.add(item);
-      //   }
-      // }
-
-      // for (var item in dataAll) {
-      for (var item in data) {
-        http.Response response = await http.post(
-          baseURL,
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'Authorization': 'Bearer $token',
-          },
-          // body: jsonEncode(item),
-          body: jsonEncode({
-            'pasien_id': await PrefPasien.readIDPasien(),
-            // 'pasien_id': item['pasien_id'].toString(),
-            'hpht': item['hpht'].toString(),
-            'hpl': item['hpl'].toString(),
-            'usia_ibu': item['usia_ibu'].toString(),
-            'riwayat_persalinan': item['riwayat_persalinan'].toString(),
-            'riwayat_komplikasi_persalinan':
-                jsonDecode(item['riwayat_komplikasi_persalinan']),
-            'riwayat_penyakit': jsonDecode(item['riwayat_penyakit']),
-            'riwayat_penyakit_keluarga':
-                jsonDecode(item['riwayat_penyakit_keluarga']),
-            'riwayat_perilaku_resiko':
-                jsonDecode(item['riwayat_perilaku_resiko']),
-            'bb_sebelum_hamil': item['bb_sebelum_hamil'].toString(),
-            'tb': item['tb'].toString(),
-            'imt': item['imt'].toString(),
-            'persalinan': item['persalinan'].toString(),
-            'kehamilan': item['kehamilan'].toString(),
-            'keguguran': item['keguguran'].toString(),
-            'anak_hidup': item['anak_hidup'].toString(),
-            'resiko_kehamilan': 'rendah',
-            'jarak_kehamilan': item['jarak_kehamilan'].toString(), // tahun
-            'jarak_kehamilan_bulan': item['jarak_kehamilan_bulan'].toString(),
-            // 'pernah_operasi_sesar': item['pernah_operasi_sesar'].toString(),
-            // 'pernah_gagal_melahirkan':
-            //     item['pernah_gagal_melahirkan'].toString(),
-            'lahir': item['lahir'].toString(),
-            'abortus': item['abortus'].toString(),
-          }),
-        );
-        if (response.statusCode == 200) {
-          print('Data berhasil terkirim ke server.');
-          CustomSnackBar.showToast(context, "Data berhasil sync");
-        }
-        print(response.statusCode);
-      }
-
-      isLoading.value = false;
-      getAll();
+      // print(serverList);
+      compareData(localList, serverList);
     } catch (e) {
-      throw Exception('Jaringan Error : $e');
+      print('Error: $e');
+    }
+
+    isLoading.value = false;
+    getAll();
+  }
+
+  Future<List<Map<String, dynamic>>> fetchDataFromServer(
+      Uri baseURL, String token) async {
+    final response = await http.get(
+      baseURL,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      // Periksa apakah respons adalah List atau Map
+      dynamic data = jsonDecode(response.body)['data'];
+      if (data is List) {
+        return data.cast<Map<String, dynamic>>();
+      } else if (data is Map) {
+        return [data as Map<String, dynamic>];
+      } else {
+        throw Exception('Unexpected data type');
+      }
+    } else {
+      throw Exception('Failed to load data from server');
+    }
+  }
+
+  Future<void> postServer(Map<String, dynamic> item, bool tag) async {
+    final baseURL = Uri.parse(
+        '${Api.kehamilanPasienId}/${await PrefPasien.readIDPasien()}');
+    final token = getToken();
+
+    Map<String, dynamic> data = {};
+    if (tag) {
+      // body: jsonEncode(item),
+      data = {
+        'pasien_id': await PrefPasien.readIDPasien(),
+        // 'pasien_id': item['pasien_id'].toString(),
+        'hpht': item['hpht'].toString(),
+        'hpl': item['hpl'].toString(),
+        'usia_ibu': item['usia_ibu'].toString(),
+        'riwayat_persalinan': item['riwayat_persalinan'].toString(),
+        'riwayat_komplikasi_persalinan':
+            jsonDecode(item['riwayat_komplikasi_persalinan']),
+        'riwayat_penyakit': jsonDecode(item['riwayat_penyakit']),
+        'riwayat_penyakit_keluarga':
+            jsonDecode(item['riwayat_penyakit_keluarga']),
+        'riwayat_perilaku_resiko': jsonDecode(item['riwayat_perilaku_resiko']),
+        'bb_sebelum_hamil': item['bb_sebelum_hamil'].toString(),
+        'tb': item['tb'].toString(),
+        'imt': item['imt'].toString(),
+        'persalinan': item['persalinan'].toString(),
+        'kehamilan': item['kehamilan'].toString(),
+        'keguguran': item['keguguran'].toString(),
+        'anak_hidup': item['anak_hidup'].toString(),
+        'resiko_kehamilan': 'rendah',
+        'jarak_kehamilan': item['jarak_kehamilan'].toString(), // tahun
+        'jarak_kehamilan_bulan': item['jarak_kehamilan_bulan'],
+        // 'pernah_operasi_sesar': item['pernah_operasi_sesar'].toString(),
+        // 'pernah_gagal_melahirkan':
+        //     item['pernah_gagal_melahirkan'].toString(),
+        'lahir': item['lahir'].toString(),
+        'abortus': item['abortus'].toString(),
+      };
+    } else {
+      // body: jsonEncode(item),
+      data = {
+        'id': item['id'].toString(),
+        'pasien_id': await PrefPasien.readIDPasien(),
+        // 'pasien_id': item['pasien_id'].toString(),
+        'hpht': item['hpht'].toString(),
+        'hpl': item['hpl'].toString(),
+        'usia_ibu': item['usia_ibu'].toString(),
+        'riwayat_persalinan': item['riwayat_persalinan'].toString(),
+        'riwayat_komplikasi_persalinan':
+            jsonDecode(item['riwayat_komplikasi_persalinan']),
+        'riwayat_penyakit': jsonDecode(item['riwayat_penyakit']),
+        'riwayat_penyakit_keluarga':
+            jsonDecode(item['riwayat_penyakit_keluarga']),
+        'riwayat_perilaku_resiko': jsonDecode(item['riwayat_perilaku_resiko']),
+        'bb_sebelum_hamil': item['bb_sebelum_hamil'].toString(),
+        'tb': item['tb'].toString(),
+        'imt': item['imt'].toString(),
+        'persalinan': item['persalinan'].toString(),
+        'kehamilan': item['kehamilan'].toString(),
+        'keguguran': item['keguguran'].toString(),
+        'anak_hidup': item['anak_hidup'].toString(),
+        'resiko_kehamilan': 'rendah',
+        'jarak_kehamilan': item['jarak_kehamilan'].toString(), // tahun
+        'jarak_kehamilan_bulan': item['jarak_kehamilan_bulan'],
+        // 'pernah_operasi_sesar': item['pernah_operasi_sesar'].toString(),
+        // 'pernah_gagal_melahirkan':
+        //     item['pernah_gagal_melahirkan'].toString(),
+        'lahir': item['lahir'].toString(),
+        'abortus': item['abortus'].toString(),
+      };
+    }
+
+    http.Response response = await http.post(
+      baseURL,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+      body: jsonEncode(data),
+    );
+
+    if (response.statusCode == 200) {
+      print('Data berhasil terkirim ke server.');
+      await saveKehamilanToSQLite(await fetchKehamilanFromServer());
+    }
+    // print(response.statusCode);
+    // print(response.body);
+  }
+
+  void compareData(List<Map<String, dynamic>> localList,
+      List<Map<String, dynamic>> serverList) {
+    Map<String, Map<String, dynamic>> serverMap = {
+      for (var item in serverList) item['id'].toString(): item
+    };
+
+    for (Map<String, dynamic> localItem in localList) {
+      String localID = localItem['id'].toString();
+
+      if (serverMap.containsKey(localID)) {
+        Map<String, dynamic> serverItem = serverMap[localID]!;
+
+        bool isEqual = true;
+        localItem.forEach((key, value) {
+          if (serverItem[key] != value) {
+            // print(
+            //     'Difference found for ID $localID at key $key: Local($value) != Server(${serverItem[key]})');
+            isEqual = false;
+          }
+        });
+
+        if (isEqual) {
+          print('Local data and server data are identical for ID: $localID');
+        }
+
+        // print('ID SERVER : $localID ada diserver'); // update
+        print('server ${localItem['id']}');
+        postServer(localItem, false);
+      } else {
+        print('lokal ${localItem['id']}');
+        // print('ID LOKAL : $localID tidak ditemukan di server.'); // create
+        postServer(localItem, true);
+      }
     }
   }
 
