@@ -1,5 +1,6 @@
 import 'package:app/core/shared/pref_kehamilan.dart';
 import 'package:app/core/shared/pref_pasien.dart';
+import 'package:app/features/auth/services/sync_all.dart';
 import 'package:app/features/kehamilan/models/kehamilan.dart';
 import 'package:app/routes/app_pages.dart';
 import 'package:app/theme/snackbar.dart';
@@ -38,8 +39,12 @@ class PasienPage extends GetView<PasienController> {
                         await controller.pasienSQLiteToServer();
                     Get.back();
                     // CustomSnackBar.showLoaderDialog(context, 'Sync');
-                    CustomSnackBar.showToast(context, "Sync data berhasil");
+                    SyncAll sa = SyncAll();
                     await controller.savePasienToServer(context, pasien);
+
+                    await sa
+                        .savePasienToSQLite(await sa.fetchPasienFromServer());
+                    CustomSnackBar.showToast(context, "Sync data berhasil");
                   },
                 );
               },

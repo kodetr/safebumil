@@ -81,7 +81,7 @@ class PasienController extends GetxController with CacheManager {
      SELECT tbl_pasien.*
       FROM tbl_pasien
       JOIN tbl_desa ON tbl_pasien.desa_id = tbl_desa.id
-      WHERE tbl_desa.puskesmas_id = ? AND nama LIKE ? OR no_hp LIKE ?
+      WHERE tbl_desa.puskesmas_id = ? AND nama LIKE ? OR no_hp LIKE ? 
     ''',
         [_auth.getPuskesmasId(), '%$query%', '%$query%'],
       );

@@ -6,6 +6,7 @@ import 'package:app/theme/result_item.dart';
 import 'package:app/theme/snackbar.dart';
 import 'package:app/theme/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 
 class KehamilanPage extends GetView<KehamilanController> {
@@ -40,12 +41,14 @@ class KehamilanPage extends GetView<KehamilanController> {
             IconButton(
               icon: const Icon(Icons.cloud_sync),
               onPressed: () async {
-                showLoaderDialog(context, 'Sync');
-                await controller.saveKehamilanToServer(context);
-                controller.isLoading.value = false;
-                CustomSnackBar.showToast(context, "Sync data berhasil");
+                CustomSnackBar.showConfirmationDialog(
+                    context, 'Sync semua data?', () async {
+                  await controller.saveKehamilanToServer(context);
+                  controller.isLoading.value = false;
+                  CustomSnackBar.showToast(context, "Sync data berhasil");
 
-                Get.back();
+                  Get.back();
+                });
               },
             ),
           ],
