@@ -91,14 +91,19 @@ class PasienInputController extends GetxController {
     if (Get.arguments != null) {
       Pasien pasien = Get.arguments;
       idPasien.value = pasien.id!;
-      nomorKartuKeluargaControl.text = pasien.no_kk.toString();
+      nomorKartuKeluargaControl.text =
+          pasien.no_kk == null ? '' : pasien.no_kk.toString();
       nomorKTPNIKControl.text = pasien.nik.toString();
       namaIbuControl.text = pasien.nama.toString();
-      noHPNoWaControl.text = pasien.no_hp.toString();
+      noHPNoWaControl.text =
+          pasien.no_hp == null ? '' : pasien.no_hp.toString();
       usiapertamaMenikahControl.text = pasien.usia_menikah_pertama.toString();
-      alamatControl.text = pasien.alamat.toString();
-      namaSuamiControl.text = pasien.nama_suami.toString();
-      noHPWASuamiControl.text = pasien.no_hp_suami.toString();
+      alamatControl.text =
+          pasien.alamat == null ? '' : pasien.alamat.toString();
+      namaSuamiControl.text =
+          pasien.nama_suami == null ? '' : pasien.nama_suami.toString();
+      noHPWASuamiControl.text =
+          pasien.no_hp_suami == null ? '' : pasien.no_hp_suami.toString();
       tanggalLahirControl.text = pasien.tanggal_lahir.toString();
 
       latControl.text = pasien.lat.toString();
@@ -108,7 +113,9 @@ class PasienInputController extends GetxController {
       idDesa.value = pasien.desa_id!;
       gologanDarah.value = pasien.gol_darah.toString();
       selectRadioRhesus.value = pasien.rhesus.toString();
-      noBPJSControl.text = pasien.bpjs.toString();
+      noBPJSControl.text = pasien.bpjs == null ? '' : pasien.bpjs.toString();
+
+      pernikahanke.value = pasien.pernikahan_ke;
 
       getItemUpdateKecapatanDesa(pasien.desa_id!);
     }
@@ -167,33 +174,38 @@ class PasienInputController extends GetxController {
 
         CustomSnackBar.showToast(context, "Berhasil diubah");
       } else {
-        await db.insert(
-          'tbl_pasien',
-          {
-            "id": 99,
-            "no_kk": nomorKartuKeluargaControl.text,
-            "nik": nomorKTPNIKControl.text,
-            "nama": namaIbuControl.text,
-            "no_hp": noHPNoWaControl.text,
-            "usia_menikah_pertama": usiapertamaMenikahControl.text,
-            "pernikahan_ke": pernikahanke.value,
-            "desa_id": idDesa.value,
-            "lat": latControl.text,
-            "long": longControl.text,
-            "alamat": alamatControl.text,
-            "tanggal_lahir": tanggalLahirControl.text,
-            "nama_suami": namaSuamiControl.text,
-            "no_hp_suami": noHPWASuamiControl.text,
-            "gol_darah": gologanDarah.value,
-            "bpjs": noBPJSControl.text,
-            "rhesus": gologanDarah.value != 'Tidak Diketahui'
-                ? selectRadioRhesus.value
-                : null,
-          },
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        );
+        bool exists = await isNikExists(db, nomorKTPNIKControl.text);
+        if (exists) {
+          CustomSnackBar.showToast(context, "Nik sudah terdaftar");
+        } else {
+          await db.insert(
+            'tbl_pasien',
+            {
+              // "id": idPasien.value,
+              "no_kk": nomorKartuKeluargaControl.text,
+              "nik": nomorKTPNIKControl.text,
+              "nama": namaIbuControl.text,
+              "no_hp": noHPNoWaControl.text,
+              "usia_menikah_pertama": usiapertamaMenikahControl.text,
+              "pernikahan_ke": pernikahanke.value,
+              "desa_id": idDesa.value,
+              "lat": latControl.text,
+              "long": longControl.text,
+              "alamat": alamatControl.text,
+              "tanggal_lahir": tanggalLahirControl.text,
+              "nama_suami": namaSuamiControl.text,
+              "no_hp_suami": noHPWASuamiControl.text,
+              "gol_darah": gologanDarah.value,
+              "bpjs": noBPJSControl.text,
+              "rhesus": gologanDarah.value != 'Tidak Diketahui'
+                  ? selectRadioRhesus.value
+                  : null,
+            },
+            conflictAlgorithm: ConflictAlgorithm.replace,
+          );
 
-        CustomSnackBar.showToast(context, "Berhasil disimpan");
+          CustomSnackBar.showToast(context, "Berhasil disimpan");
+        }
       }
 
       isLoading.value = false;
@@ -205,6 +217,16 @@ class PasienInputController extends GetxController {
     } else {
       CustomSnackBar.showToast(context, "Inputan belum lengkap");
     }
+  }
+
+  Future<bool> isNikExists(Database db, String nik) async {
+    final result = await db.query(
+      'tbl_pasien',
+      where: 'nik = ?',
+      whereArgs: [nik],
+    );
+
+    return result.isNotEmpty;
   }
 
   Future<void> getAllPuskesmas() async {

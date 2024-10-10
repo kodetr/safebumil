@@ -62,11 +62,16 @@ android {
 
    signingConfigs {
        release {
-           keyAlias keystoreProperties['keyAlias']
-           keyPassword keystoreProperties['keyPassword']
-           storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
-        //    storeFile file("/Users/labtanwir/keystore-android.jks")
-           storePassword keystoreProperties['storePassword']
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+           //  storeFile file("/Users/labtanwir/keystore-android.jks")
+            storePassword keystoreProperties['storePassword']
+
+//          keyAlias 'android'
+//          keyPassword 'android'
+//          storeFile file('/Users/labtanwir/keystore-android.jks')
+//          storePassword 'android'
        }
    }
    buildTypes {

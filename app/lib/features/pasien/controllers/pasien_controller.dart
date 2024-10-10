@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:app/core/config/api.dart';
@@ -186,51 +187,41 @@ class PasienController extends GetxController with CacheManager {
     return Pasien.toJsonList(data);
   }
 
-  Future<void> savePasienToServer(
-      BuildContext context, List<Pasien> data) async {
+  Future<void> savePasienToServer(BuildContext context) async {
     SmartDialog.showLoading();
     isLoading.value = true;
 
+    try {
+      // List<int> localIds = await getAllIds();
+      List localIds = await getAllIds();
+      // log('$localIds');
+
+      // for (int id in localIds) {
+      for (var item in localIds) {
+        bool existsOnServer = await checkIdOnServer(item['id']);
+        // log('$existsOnServer');
+
+        if (existsOnServer) {
+          log('ID ${item['id']} sudah ada di server.');
+          // update
+          saveAllDataPasienToServer(item, true);
+        } else {
+          log('ID ${item['id']} belum ada di server.');
+          // create
+          saveAllDataPasienToServer(item, false);
+        }
+      }
+    } catch (e) {
+      throw Exception('Jaringan Error : $e');
+    }
+    SmartDialog.dismiss();
+  }
+
+  Future<void> saveAllDataPasienToServer(var item, bool validasi) async {
     final baseURL = Uri.parse(Api.pasienSync);
     final token = getToken();
-    final List<dynamic> jsonDataList =
-        data.map((item) => item.toJsonForServer()).toList();
 
-    // try {
-    // final responsePasien = await http.get(
-    //   baseURL,
-    //   headers: {
-    //     'Content-Type': 'application/json',
-    //     'Accept': 'application/json',
-    //     'Authorization': 'Bearer $token',
-    //   },
-    // );
-
-    // final List<dynamic> jsonDataPasien =
-    //     jsonDecode(responsePasien.body)['data'];
-
-    final List<dynamic> dataAll = [];
-
-    for (var item in jsonDataList) {
-      // bool dataExists =
-      //     jsonDataPasien.any((localItem) => localItem['nik'] == item['nik']);
-      // bool dataExists =
-      //     jsonDataPasien.any((localItem) => localItem['id'] == item['id']);
-
-      // if (dataExists) {
-      //   // update
-      //   print(item['nama']);
-      //   print(item['pernikahan_ke']);
-      //   print(item['desa_id']);
-      // } else {
-      dataAll.add(item);
-      //   print(item['nama']);
-      //   print(item['pernikahan_ke']);
-      //   print(item['desa_id']);
-      // }
-    }
-
-    for (var item in dataAll) {
+    if (validasi) {
       var response = await http.post(
         baseURL,
         headers: {
@@ -259,27 +250,78 @@ class PasienController extends GetxController with CacheManager {
           'pernikahan_ke': item['pernikahan_ke'],
         }),
       );
-
-      print(response.body);
       if (response.statusCode == 200) {
-        SmartDialog.dismiss();
         print('Data berhasil terkirim ke server.');
-        // CustomSnackBar.showToast(context, "Sync data berhasil");
-        isLoading.value = false;
       } else if (response.statusCode == 422) {
-        SmartDialog.dismiss();
         print('Kesalahan validasi: ${response.body}');
-        // CustomSnackBar.showToast(context, "Data yang di Sync tidak ada");
-        isLoading.value = false;
-      } else {
-        SmartDialog.dismiss();
-        throw Exception('Failed to load data from server');
+      }
+    } else {
+      var response = await http.post(
+        baseURL,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // body: jsonEncode(dataAll),
+        body: jsonEncode({
+          'nama': item['nama'],
+          'nik': item['nik'],
+          'no_kk': item['no_kk'],
+          'no_hp': item['no_hp'],
+          'nama_suami': item['nama_suami'],
+          'no_hp_suami': item['no_hp_suami'],
+          'alamat': item['alamat'],
+          'tanggal_lahir': item['tanggal_lahir'],
+          'desa_id': item['desa_id'],
+          'lat': item['lat'],
+          'long': item['long'],
+          'gol_darah': item['gol_darah'],
+          'rhesus': item['rhesus'],
+          'bpjs': item['bpjs'],
+          'usia_menikah_pertama': item['usia_menikah_pertama'],
+          'pernikahan_ke': item['pernikahan_ke'],
+        }),
+      );
+      if (response.statusCode == 200) {
+        print('Data berhasil terkirim ke server.');
+      } else if (response.statusCode == 422) {
+        print('Kesalahan validasi: ${response.body}');
       }
     }
+  }
 
-    // } catch (e) {
-    //   throw Exception('Jaringan Error : $e');
-    // }
+  Future<bool> checkIdOnServer(int id) async {
+    final baseURL = Uri.parse('${Api.pasien}/$id');
+    final token = getToken();
+    final response = await http.get(
+      baseURL,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      var data = jsonDecode(response.body)['data']['id'];
+      log('$data');
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  // Future<List<int>> getAllIds() async {
+  //   Database db = await database.db;
+  //   final result = await db.query('tbl_pasien');
+  //   return result.map((row) => row['id'] as int).toList();
+  // }
+
+  Future<List> getAllIds() async {
+    Database db = await database.db;
+    final result = await db.query('tbl_pasien');
+    return result.toList();
   }
 
   // -----------------------------------------------------------------------------------------

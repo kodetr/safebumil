@@ -35,12 +35,12 @@ class PasienPage extends GetView<PasienController> {
                   context,
                   'Sync semua data?',
                   () async {
-                    List<Pasien> pasien =
-                        await controller.pasienSQLiteToServer();
+                    // List<Pasien> pasien =
+                    //     await controller.pasienSQLiteToServer();
                     Get.back();
                     // CustomSnackBar.showLoaderDialog(context, 'Sync');
                     SyncAll sa = SyncAll();
-                    await controller.savePasienToServer(context, pasien);
+                    await controller.savePasienToServer(context);
 
                     await sa
                         .savePasienToSQLite(await sa.fetchPasienFromServer());
