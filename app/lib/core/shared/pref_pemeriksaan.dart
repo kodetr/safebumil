@@ -141,14 +141,24 @@ class PrefPemeriksaan {
     return pref.getString('pdiperiksaOleh') ?? '';
   }
 
-  static saveNamaPemeriksa(String input) async {
+  static saveNamaPemeriksa1(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('pnamaPemeriksa', input);
+    pref.setString('pnamaPemeriksa1', input);
   }
 
-  static readNamaPemeriksa() async {
+  static readNamaPemeriksa1() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('pnamaPemeriksa') ?? '';
+    return pref.getString('pnamaPemeriksa1') ?? '';
+  }
+
+  static saveNamaPemeriksa2(String input) async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    pref.setString('pnamaPemeriksa2', input);
+  }
+
+  static readNamaPemeriksa2() async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    return pref.getString('pnamaPemeriksa2') ?? '';
   }
 
   static saveBBSekarang(String input) async {
@@ -465,7 +475,8 @@ class PrefPemeriksaan {
     saveTanggalANC('');
     saveTanggalANCSelanjutnya('');
     saveDiperiksaOleh('');
-    saveNamaPemeriksa('');
+    saveNamaPemeriksa1('');
+    saveNamaPemeriksa2('');
     saveBBSekarang('0');
     saveStatusGizi(0);
     saveDataPemeriksaanFisik('Normal');

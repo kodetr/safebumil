@@ -484,17 +484,13 @@ class PasienPage extends GetView<PasienController> {
                                           title_button: 'Pilih',
                                           hpht: k.hpht.toString(),
                                           hpl: k.hpl.toString(),
-                                          riwayat_komplikasi_persalinan: k
-                                              .riwayat_komplikasi_persalinan
-                                              .toString(),
-                                          riwayat_penyakit:
-                                              k.riwayat_penyakit.toString(),
-                                          riwayat_penyakit_keluarga: k
-                                              .riwayat_penyakit_keluarga
-                                              .toString(),
-                                          riwayat_perilaku_resiko: k
-                                              .riwayat_perilaku_resiko
-                                              .toString(),
+                                          riwayat_komplikasi_persalinan:
+                                              k.riwayat_komplikasi_persalinan,
+                                          riwayat_penyakit: k.riwayat_penyakit,
+                                          riwayat_penyakit_keluarga:
+                                              k.riwayat_penyakit_keluarga,
+                                          riwayat_perilaku_resiko:
+                                              k.riwayat_perilaku_resiko,
                                           bb_sebelum_hamil:
                                               k.bb_sebelum_hamil.toString(),
                                           tb: k.tb.toString(),
@@ -505,11 +501,14 @@ class PasienPage extends GetView<PasienController> {
                                           anak_hidup: k.anak_hidup.toString(),
                                           jarak_kehamilan:
                                               k.jarak_kehamilan.toString(),
-                                          jarak_kehamilan_bulan: k
-                                              .jarak_kehamilan_bulan
-                                              .toString(),
+                                          jarak_kehamilan_bulan:
+                                              k.jarak_kehamilan_bulan != null
+                                                  ? k.jarak_kehamilan_bulan
+                                                      .toString()
+                                                  : '0',
                                           riwayat_persalinan:
-                                              k.riwayat_persalinan,
+                                              k.riwayat_persalinan ??
+                                                  'Tidak Ada',
                                           onTap: () {
                                             Get.toNamed(Routes.PEMERIKSAAN);
                                             PrefKehamilan.saveIdKehamilan(

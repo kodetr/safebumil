@@ -250,7 +250,15 @@ class PemeriksaanInput1Page extends GetView<PemeriksaanInputController> {
                           },
                         )),
                       ),
-
+                      const SizedBox(
+                        height: 16,
+                      ),
+                      CustomFormField(
+                        title: 'Nama Pemeriksa 1',
+                        controller: controller.namaPemeriksa1Controller,
+                        readOnly: true,
+                        filled: true,
+                      ),
                       const SizedBox(
                         height: 16,
                       ),
@@ -321,75 +329,76 @@ class PemeriksaanInput1Page extends GetView<PemeriksaanInputController> {
                       const SizedBox(
                         height: 16,
                       ),
-                      // CustomFormField(
-                      //   title: 'Nama Pemeriksa',
-                      //   controller: controller.namaPemeriksaController,
-                      //   onChanged: (value) async {
-                      //     PrefPemeriksaan.saveNamaPemeriksa(value);
-                      //   },
+
+                      // Text(
+                      //   'Nama Pemeriksa *',
+                      //   style: blackTextStyle.copyWith(
+                      //     fontWeight: medium,
+                      //   ),
+                      // ),
+                      // const SizedBox(
+                      //   height: 8,
                       // ),
 
-                      Text(
-                        'Nama Pemeriksa *',
-                        style: blackTextStyle.copyWith(
-                          fontWeight: medium,
-                        ),
+                      CustomFormField(
+                        title: 'Nama Pemeriksa 2',
+                        controller: controller.namaPemeriksa2Controller,
+                        onChanged: (value) async {
+                          PrefPemeriksaan.saveNamaPemeriksa2(value);
+                        },
                       ),
-                      const SizedBox(
-                        height: 8,
-                      ),
-                      InputDecorator(
-                        decoration: const InputDecoration(
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(15),
-                            ),
-                          ),
-                        ),
-                        child: DropdownButtonHideUnderline(
-                          child: FutureBuilder(
-                              future: controller.getAllKader(),
-                              builder: (context, snapshot) => DropdownButton(
-                                    // value: controller.allKader,
-                                    hint: Obx(
-                                      () => controller.kader.value.isEmpty
-                                          ? Text(
-                                              'Pilih..',
-                                              style: blackTextStyle.copyWith(
-                                                fontWeight: medium,
-                                              ),
-                                            )
-                                          : Text(
-                                              controller.kader.value,
-                                              style: blackTextStyle.copyWith(
-                                                fontWeight: medium,
-                                              ),
-                                            ),
-                                    ),
-                                    isDense: true,
-                                    isExpanded: true,
-                                    items:
-                                        controller.allKader.map((Kader value) {
-                                      return DropdownMenuItem(
-                                        value: value,
-                                        child: Text(
-                                          '${value.nama}',
-                                          style: blackTextStyle.copyWith(
-                                            fontWeight: medium,
-                                          ),
-                                        ),
-                                      );
-                                    }).toList(),
-                                    onChanged: (val) async {
-                                      Kader k = val!;
-                                      controller.kader.value = k.nama!;
-                                      PrefPemeriksaan.saveIDKader(k.id!);
-                                      PrefPemeriksaan.saveNamaPemeriksa(
-                                          k.nama!);
-                                    },
-                                  )),
-                        ),
-                      ),
+                      // InputDecorator(
+                      //   decoration: const InputDecoration(
+                      //     border: OutlineInputBorder(
+                      //       borderRadius: BorderRadius.all(
+                      //         Radius.circular(15),
+                      //       ),
+                      //     ),
+                      //   ),
+                      //   child: DropdownButtonHideUnderline(
+                      //     child: FutureBuilder(
+                      //         future: controller.getAllKader(),
+                      //         builder: (context, snapshot) => DropdownButton(
+                      //               // value: controller.allKader,
+                      //               hint: Obx(
+                      //                 () => controller.kader.value.isEmpty
+                      //                     ? Text(
+                      //                         'Pilih..',
+                      //                         style: blackTextStyle.copyWith(
+                      //                           fontWeight: medium,
+                      //                         ),
+                      //                       )
+                      //                     : Text(
+                      //                         controller.kader.value,
+                      //                         style: blackTextStyle.copyWith(
+                      //                           fontWeight: medium,
+                      //                         ),
+                      //                       ),
+                      //               ),
+                      //               isDense: true,
+                      //               isExpanded: true,
+                      //               items:
+                      //                   controller.allKader.map((Kader value) {
+                      //                 return DropdownMenuItem(
+                      //                   value: value,
+                      //                   child: Text(
+                      //                     '${value.nama}',
+                      //                     style: blackTextStyle.copyWith(
+                      //                       fontWeight: medium,
+                      //                     ),
+                      //                   ),
+                      //                 );
+                      //               }).toList(),
+                      //               onChanged: (val) async {
+                      //                 Kader k = val!;
+                      //                 controller.kader.value = k.nama!;
+                      //                 PrefPemeriksaan.saveIDKader(k.id!);
+                      //                 PrefPemeriksaan.saveNamaPemeriksa(
+                      //                     k.nama!);
+                      //               },
+                      //             )),
+                      //   ),
+                      // ),
 
                       const SizedBox(
                         height: 30,
@@ -399,9 +408,13 @@ class PemeriksaanInput1Page extends GetView<PemeriksaanInputController> {
                         color: purpleColor,
                         onPressed: () async {
                           if (controller.kunjungan.value.isNotEmpty &&
-                              controller.tanggalANCController.text.isNotEmpty &&
-                              controller.diperiksaOleh.value.isNotEmpty &&
-                              controller.kader.value.isNotEmpty) {
+                                  controller
+                                      .tanggalANCController.text.isNotEmpty &&
+                                  controller.diperiksaOleh.value.isNotEmpty &&
+                                  controller
+                                      .namaPemeriksa1Controller.text.isNotEmpty
+                              // controller.kader.value.isNotEmpty
+                              ) {
                             Get.toNamed(Routes.PEMERIKSAANINPUT2);
                           } else {
                             CustomSnackBar.showToast(

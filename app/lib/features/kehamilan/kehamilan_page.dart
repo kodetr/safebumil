@@ -56,8 +56,11 @@ class KehamilanPage extends GetView<KehamilanController> {
         floatingActionButton: Obx(
           () => Visibility(
             // visible: controller.lahir.value != true ? true : false,
-            visible: controller.lahir.value == true,
-            // lahir = true / abortus true -> button active
+            visible: controller.lahir.value == true &&
+                    controller.abortus.value == true
+                ? true
+                : false,
+            // lahir = true / abortus = true -> button active
             child: FloatingActionButton(
               onPressed: () {
                 Get.toNamed(Routes.KEHAMILANINPUT);
@@ -235,8 +238,12 @@ class KehamilanPage extends GetView<KehamilanController> {
                                       jarak_kehamilan:
                                           k.jarak_kehamilan.toString(),
                                       jarak_kehamilan_bulan:
-                                          k.jarak_kehamilan_bulan.toString(),
-                                      riwayat_persalinan: k.riwayat_persalinan,
+                                          k.jarak_kehamilan_bulan != null
+                                              ? k.jarak_kehamilan_bulan
+                                                  .toString()
+                                              : '0',
+                                      riwayat_persalinan:
+                                          k.riwayat_persalinan ?? 'Tidak Ada',
                                       onTap: () {
                                         // showOptionDialog(context, k);
                                         Get.toNamed(Routes.KEHAMILANINPUT,

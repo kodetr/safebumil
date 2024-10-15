@@ -192,11 +192,9 @@ class PasienController extends GetxController with CacheManager {
     isLoading.value = true;
 
     try {
-      // List<int> localIds = await getAllIds();
       List localIds = await getAllIds();
       // log('$localIds');
 
-      // for (int id in localIds) {
       for (var item in localIds) {
         bool existsOnServer = await checkIdOnServer(item['id']);
         // log('$existsOnServer');

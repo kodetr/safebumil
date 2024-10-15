@@ -4,6 +4,8 @@ import 'package:app/core/helper/sql_helper.dart';
 import 'package:app/core/shared/pref_kehamilan.dart';
 import 'package:app/core/shared/pref_pasien.dart';
 import 'package:app/core/shared/pref_pemeriksaan.dart';
+import 'package:app/core/util/auth_manager.dart';
+import 'package:app/core/util/cache_manager.dart';
 import 'package:app/features/pasien/models/kader.dart';
 import 'package:app/features/pemeriksaan/controllers/pemeriksaan_controller.dart';
 import 'package:app/features/pemeriksaan/models/periksa_details.dart';
@@ -13,12 +15,14 @@ import 'package:get/get.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:intl/intl.dart';
 
-class PemeriksaanInputController extends GetxController {
+class PemeriksaanInputController extends GetxController with CacheManager {
+  final AuthenticationManager _authmanager = Get.put(AuthenticationManager());
+
   SQLHelper database = SQLHelper.instance;
   final PemeriksaanController pemeriksaanC = Get.find();
 
   RxBool isLoading = false.obs;
-  RxList<Kader> allKader = <Kader>[].obs;
+  // RxList<Kader> allKader = <Kader>[].obs;
   Kader selectedIdPemeriksa = Kader();
   final namaIbuController = TextEditingController();
   final hPHTController = TextEditingController();
@@ -50,11 +54,13 @@ class PemeriksaanInputController extends GetxController {
 
   final diagnosaController = TextEditingController();
   final keluhanIbuController = TextEditingController();
+  final namaPemeriksa1Controller = TextEditingController();
+  final namaPemeriksa2Controller = TextEditingController();
 
   final komplikasiKehamilanLainnyaController = TextEditingController();
   RxString komplikasiKehamilanlainnya = ''.obs;
 
-  final kader = ''.obs;
+  // final kader = ''.obs;
   RxInt usiaIbu = 0.obs;
   RxDouble imt = 0.0.obs;
 
@@ -149,6 +155,7 @@ class PemeriksaanInputController extends GetxController {
   }
 
   Future<void> loadData() async {
+    PrefPemeriksaan.saveNamaPemeriksa1('${_authmanager.getNama()}');
     // var idIbu = await PrefFormulirPemantauan.readIDIbu();
     // var namaIbu = await PrefFormulirPemantauan.readNamaIbu();
     // var hPHT = await PrefFormulirPemantauan.readHPHT();
@@ -160,7 +167,8 @@ class PemeriksaanInputController extends GetxController {
     // var tanggalANCSelanjutnya =
     //     await PrefPemeriksaan.readTanggalANCSelanjutnya();
     var dipOleh = await PrefPemeriksaan.readDiperiksaOleh();
-    var namaPemeriksa = await PrefPemeriksaan.readNamaPemeriksa();
+    var namaPemeriksa1 = await PrefPemeriksaan.readNamaPemeriksa1();
+    var namaPemeriksa2 = await PrefPemeriksaan.readNamaPemeriksa2();
     var bBSekarang = await PrefPemeriksaan.readBBSekarang();
     var statusGizi = await PrefPemeriksaan.readStatusGizi();
     var dPemeriksaanFisik = await PrefPemeriksaan.readDataPemeriksaanFisik();
@@ -215,7 +223,10 @@ class PemeriksaanInputController extends GetxController {
     } else {
       diperiksaOleh.value = dipOleh;
     }
-    kader.value = namaPemeriksa;
+    // kader.value = namaPemeriksa;
+    namaPemeriksa1Controller.text = namaPemeriksa1;
+
+    namaPemeriksa2Controller.text = namaPemeriksa2;
     bBSekarangController.text = bBSekarang.toString();
     statusGiziController.text = statusGizi.toString();
     dataPemeriksaanFisik.value = dPemeriksaanFisik;
@@ -661,6 +672,8 @@ class PemeriksaanInputController extends GetxController {
           "diperiksa_oleh": diperiksaOleh.value == 'Lainnya'
               ? diperiksaOlehController.text
               : diperiksaOleh.value,
+          "nama_pemeriksa1": namaPemeriksa1Controller.text,
+          "nama_pemeriksa2": namaPemeriksa2Controller.text,
           "bb_sekarang": bBSekarangController.text,
           "status_gizi": statusGiziController.text,
           "pemeriksaan_fisik": dataPemeriksaanFisik.value,
@@ -1052,20 +1065,20 @@ class PemeriksaanInputController extends GetxController {
     }
   }
 
-  Future<void> getAllKader() async {
-    Database db = await database.db;
-    List<Map<String, dynamic>> data = await db.query(
-      "tbl_kader",
-    );
+  // Future<void> getAllKader() async {
+  //   Database db = await database.db;
+  //   List<Map<String, dynamic>> data = await db.query(
+  //     "tbl_kader",
+  //   );
 
-    if (data.isNotEmpty) {
-      allKader(Kader.toJsonList(data));
-      allKader.refresh();
-    } else {
-      allKader.clear();
-      allKader.refresh();
-    }
-  }
+  //   if (data.isNotEmpty) {
+  //     allKader(Kader.toJsonList(data));
+  //     allKader.refresh();
+  //   } else {
+  //     allKader.clear();
+  //     allKader.refresh();
+  //   }
+  // }
 
   DateTime calculateNextANCVisit(
       DateTime currentVisitDate, int gestationalAgeInWeeks, int sis, int dias) {
@@ -1338,8 +1351,10 @@ class PemeriksaanInputController extends GetxController {
     // PrefPemeriksaan.saveTanggalANC(tanggalANCController.text);
     // PrefPemeriksaan.saveTanggalANCSelanjutnya(
     //     tanggalANCSelanjutnyaController.text);
-    PrefPemeriksaan.saveDiperiksaOleh(kader.value);
-    PrefPemeriksaan.saveNamaPemeriksa(diperiksaOleh.value);
+    // PrefPemeriksaan.saveDiperiksaOleh(kader.value);
+    PrefPemeriksaan.saveDiperiksaOleh(diperiksaOleh.value);
+    PrefPemeriksaan.saveNamaPemeriksa1(namaPemeriksa1Controller.text);
+    PrefPemeriksaan.saveNamaPemeriksa2(namaPemeriksa2Controller.text);
     PrefPemeriksaan.saveBBSekarang(bBSekarangController.text);
     PrefPemeriksaan.saveStatusGizi(double.parse(statusGiziController.text));
     PrefPemeriksaan.saveDataPemeriksaanFisik(dataPemeriksaanFisik.value);
@@ -1389,6 +1404,8 @@ class PemeriksaanInputController extends GetxController {
   clear() {
     PrefPemeriksaan.clearAll();
     namaIbuController.text = '';
+    namaPemeriksa1Controller.text = '';
+    namaPemeriksa2Controller.text = '';
     hPHTController.text = '';
     hPLController.text = '';
     usiaKehamilanController.text = '';
