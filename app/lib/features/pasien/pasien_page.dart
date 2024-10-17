@@ -484,13 +484,17 @@ class PasienPage extends GetView<PasienController> {
                                           title_button: 'Pilih',
                                           hpht: k.hpht.toString(),
                                           hpl: k.hpl.toString(),
-                                          riwayat_komplikasi_persalinan:
-                                              k.riwayat_komplikasi_persalinan,
-                                          riwayat_penyakit: k.riwayat_penyakit,
-                                          riwayat_penyakit_keluarga:
-                                              k.riwayat_penyakit_keluarga,
-                                          riwayat_perilaku_resiko:
-                                              k.riwayat_perilaku_resiko,
+                                          riwayat_komplikasi_persalinan: k
+                                              .riwayat_komplikasi_persalinan
+                                              .toString(),
+                                          riwayat_penyakit:
+                                              k.riwayat_penyakit.toString(),
+                                          riwayat_penyakit_keluarga: k
+                                              .riwayat_penyakit_keluarga
+                                              .toString(),
+                                          riwayat_perilaku_resiko: k
+                                              .riwayat_perilaku_resiko
+                                              .toString(),
                                           bb_sebelum_hamil:
                                               k.bb_sebelum_hamil.toString(),
                                           tb: k.tb.toString(),

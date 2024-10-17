@@ -26,7 +26,7 @@ class PasienController extends GetxController with CacheManager {
   // RxList all = <Pasien>[].obs;
   RxList searchResults = <Pasien>[].obs;
   final searchControl = TextEditingController();
-  RxList allKehamilan = <Kehamilan>[].obs;
+  RxList<Kehamilan> allKehamilan = <Kehamilan>[].obs;
 
   Future delete(int id) async {
     Database db = await database.db;
@@ -163,15 +163,64 @@ class PasienController extends GetxController with CacheManager {
     return pickedFile;
   }
 
+  // Future<void> getAllKehamilan() async {
+  //   Database db = await database.db;
+  //   List<Map<String, dynamic>> data = await db.query("tbl_kehamilan",
+  //       where: 'pasien_id=?',
+  //       whereArgs: [await PrefPasien.readIDPasien()],
+  //       orderBy: 'id DESC');
+
+  //   if (data.isNotEmpty) {
+  //     allKehamilan(Kehamilan.toJsonList(data));
+  //     allKehamilan.refresh();
+  //   } else {
+  //     allKehamilan.clear();
+  //     allKehamilan.refresh();
+  //   }
+  // }
   Future<void> getAllKehamilan() async {
     Database db = await database.db;
     List<Map<String, dynamic>> data = await db.query("tbl_kehamilan",
         where: 'pasien_id=?',
         whereArgs: [await PrefPasien.readIDPasien()],
         orderBy: 'id DESC');
-
     if (data.isNotEmpty) {
-      allKehamilan(Kehamilan.toJsonList(data));
+      // all(Kehamilan.toJsonList(data));
+      allKehamilan(
+        List.generate(
+          data.length,
+          (i) {
+            print(data[i]['pasien_id']);
+
+            return Kehamilan(
+              id: data[i]['id'],
+              pasien_id: data[i]['pasien_id'],
+              hpht: data[i]['hpht'],
+              hpl: data[i]['hpl'],
+              usia_ibu: data[i]['usia_ibu'],
+              riwayat_komplikasi_persalinan:
+                  jsonDecode(data[i]['riwayat_komplikasi_persalinan']),
+              riwayat_penyakit: jsonDecode(data[i]['riwayat_penyakit']),
+              riwayat_penyakit_keluarga:
+                  jsonDecode(data[i]['riwayat_penyakit_keluarga']),
+              riwayat_perilaku_resiko:
+                  jsonDecode(data[i]['riwayat_perilaku_resiko']),
+              bb_sebelum_hamil: data[i]['bb_sebelum_hamil'],
+              tb: data[i]['tb'],
+              imt: data[i]['imt'],
+              kehamilan: data[i]['kehamilan'],
+              persalinan: data[i]['persalinan'],
+              keguguran: data[i]['keguguran'],
+              anak_hidup: data[i]['anak_hidup'],
+              jarak_kehamilan: data[i]['jarak_kehamilan'],
+              jarak_kehamilan_bulan: data[i]['jarak_kehamilan_bulan'],
+              riwayat_persalinan: data[i]['riwayat_persalinan'],
+              abortus: data[i]['abortus'],
+              lahir: data[i]['lahir'],
+            );
+          },
+        ),
+      );
       allKehamilan.refresh();
     } else {
       allKehamilan.clear();
