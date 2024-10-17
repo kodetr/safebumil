@@ -67,7 +67,13 @@ class _HomePageState extends State<HomePage> {
     _userService = Get.put(UserService());
     _pasienService = Get.put(PasienService());
     countHpl();
+    refreshPasien();
     super.initState();
+  }
+
+  Future refreshPasien() async {
+    SyncAll sa = SyncAll();
+    await sa.savePasienToSQLite(await sa.fetchPasienFromServer());
   }
 
   Future<void> getUser() async {

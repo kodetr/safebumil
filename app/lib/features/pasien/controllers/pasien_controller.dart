@@ -7,6 +7,7 @@ import 'package:app/core/helper/sql_helper.dart';
 import 'package:app/core/shared/pref_pasien.dart';
 import 'package:app/core/util/auth_manager.dart';
 import 'package:app/core/util/cache_manager.dart';
+import 'package:app/features/auth/services/sync_all.dart';
 import 'package:app/features/kehamilan/models/kehamilan.dart';
 import 'package:app/features/pasien/models/pasien.dart';
 import 'package:app/theme/snackbar.dart';
@@ -225,6 +226,18 @@ class PasienController extends GetxController with CacheManager {
     SmartDialog.dismiss();
   }
 
+  // @override
+  // void onClose() {
+  //   super.onClose();
+  //   print('Controller Closed');
+  // }
+
+  // @override
+  // void onReady() {
+  //   super.onReady();
+  //   print('Controller Ready');
+  // }
+
   Future<void> saveAllDataPasienToServerCreate(List itemAll) async {
     final baseURL = Uri.parse(Api.pasienSync);
     final token = getToken();
@@ -306,80 +319,80 @@ class PasienController extends GetxController with CacheManager {
     }
   }
 
-  Future<void> saveAllDataPasienToServer(var item, bool validasi) async {
-    final baseURL = Uri.parse(Api.pasienSync);
-    final token = getToken();
+  // Future<void> saveAllDataPasienToServer(var item, bool validasi) async {
+  //   final baseURL = Uri.parse(Api.pasienSync);
+  //   final token = getToken();
 
-    if (validasi) {
-      var response = await http.post(
-        baseURL,
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        // body: jsonEncode(dataAll),
-        body: jsonEncode({
-          'id': item['id'],
-          'nama': item['nama'],
-          'nik': item['nik'],
-          'no_kk': item['no_kk'],
-          'no_hp': item['no_hp'],
-          'nama_suami': item['nama_suami'],
-          'no_hp_suami': item['no_hp_suami'],
-          'alamat': item['alamat'],
-          'tanggal_lahir': item['tanggal_lahir'],
-          'desa_id': item['desa_id'],
-          'lat': item['lat'],
-          'long': item['long'],
-          'gol_darah': item['gol_darah'],
-          'rhesus': item['rhesus'],
-          'bpjs': item['bpjs'],
-          'usia_menikah_pertama': item['usia_menikah_pertama'],
-          'pernikahan_ke': item['pernikahan_ke'],
-        }),
-      );
-      if (response.statusCode == 200) {
-        print('Data berhasil terkirim ke server 1.');
-      } else if (response.statusCode == 422) {
-        print('Kesalahan validasi: ${response.body}');
-      }
-    } else {
-      var response = await http.post(
-        baseURL,
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        // body: jsonEncode(dataAll),
-        body: jsonEncode({
-          'nama': item['nama'],
-          'nik': item['nik'],
-          'no_kk': item['no_kk'],
-          'no_hp': item['no_hp'],
-          'nama_suami': item['nama_suami'],
-          'no_hp_suami': item['no_hp_suami'],
-          'alamat': item['alamat'],
-          'tanggal_lahir': item['tanggal_lahir'],
-          'desa_id': item['desa_id'],
-          'lat': item['lat'],
-          'long': item['long'],
-          'gol_darah': item['gol_darah'],
-          'rhesus': item['rhesus'],
-          'bpjs': item['bpjs'],
-          'usia_menikah_pertama': item['usia_menikah_pertama'],
-          'pernikahan_ke': item['pernikahan_ke'],
-        }),
-      );
+  //   if (validasi) {
+  //     var response = await http.post(
+  //       baseURL,
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //         'Accept': 'application/json',
+  //         'Authorization': 'Bearer $token',
+  //       },
+  //       // body: jsonEncode(dataAll),
+  //       body: jsonEncode({
+  //         'id': item['id'],
+  //         'nama': item['nama'],
+  //         'nik': item['nik'],
+  //         'no_kk': item['no_kk'],
+  //         'no_hp': item['no_hp'],
+  //         'nama_suami': item['nama_suami'],
+  //         'no_hp_suami': item['no_hp_suami'],
+  //         'alamat': item['alamat'],
+  //         'tanggal_lahir': item['tanggal_lahir'],
+  //         'desa_id': item['desa_id'],
+  //         'lat': item['lat'],
+  //         'long': item['long'],
+  //         'gol_darah': item['gol_darah'],
+  //         'rhesus': item['rhesus'],
+  //         'bpjs': item['bpjs'],
+  //         'usia_menikah_pertama': item['usia_menikah_pertama'],
+  //         'pernikahan_ke': item['pernikahan_ke'],
+  //       }),
+  //     );
+  //     if (response.statusCode == 200) {
+  //       print('Data berhasil terkirim ke server 1.');
+  //     } else if (response.statusCode == 422) {
+  //       print('Kesalahan validasi: ${response.body}');
+  //     }
+  //   } else {
+  //     var response = await http.post(
+  //       baseURL,
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //         'Accept': 'application/json',
+  //         'Authorization': 'Bearer $token',
+  //       },
+  //       // body: jsonEncode(dataAll),
+  //       body: jsonEncode({
+  //         'nama': item['nama'],
+  //         'nik': item['nik'],
+  //         'no_kk': item['no_kk'],
+  //         'no_hp': item['no_hp'],
+  //         'nama_suami': item['nama_suami'],
+  //         'no_hp_suami': item['no_hp_suami'],
+  //         'alamat': item['alamat'],
+  //         'tanggal_lahir': item['tanggal_lahir'],
+  //         'desa_id': item['desa_id'],
+  //         'lat': item['lat'],
+  //         'long': item['long'],
+  //         'gol_darah': item['gol_darah'],
+  //         'rhesus': item['rhesus'],
+  //         'bpjs': item['bpjs'],
+  //         'usia_menikah_pertama': item['usia_menikah_pertama'],
+  //         'pernikahan_ke': item['pernikahan_ke'],
+  //       }),
+  //     );
 
-      if (response.statusCode == 200) {
-        print('Data berhasil terkirim ke server 2');
-      } else if (response.statusCode == 422) {
-        print('Kesalahan validasi: ${response.body}');
-      }
-    }
-  }
+  //     if (response.statusCode == 200) {
+  //       print('Data berhasil terkirim ke server 2');
+  //     } else if (response.statusCode == 422) {
+  //       print('Kesalahan validasi: ${response.body}');
+  //     }
+  //   }
+  // }
 
   Future<int> checkIdOnServer(int id) async {
     final baseURL = Uri.parse('${Api.pasien}/$id');

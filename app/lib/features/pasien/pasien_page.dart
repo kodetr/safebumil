@@ -39,11 +39,11 @@ class PasienPage extends GetView<PasienController> {
                     //     await controller.pasienSQLiteToServer();
                     Get.back();
                     // CustomSnackBar.showLoaderDialog(context, 'Sync');
-                    SyncAll sa = SyncAll();
+
                     await controller.savePasienToServer(context);
 
-                    await sa
-                        .savePasienToSQLite(await sa.fetchPasienFromServer());
+                    // await sa
+                    //     .savePasienToSQLite(await sa.fetchPasienFromServer());
                     CustomSnackBar.showToast(context, "Sync data berhasil");
                   },
                 );
