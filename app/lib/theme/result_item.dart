@@ -750,9 +750,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$usia_kehamilan',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -772,9 +770,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$trimester',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -794,9 +790,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$kunjungan',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -816,9 +810,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$tanggal_anc',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -838,9 +830,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$tanggal_anc_selanjutnya',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -860,9 +850,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$diperiksa_oleh',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -882,9 +870,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$bb_sekarang Kg',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -904,9 +890,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$status_gizi Cm',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -926,11 +910,9 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
-                  '$pemeriksaan_fisik Cm',
+                  '$pemeriksaan_fisik',
                   style: greyTextStyle.copyWith(fontSize: 13),
                 ),
               ],
@@ -948,9 +930,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$nadi x/menit',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -970,9 +950,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$respiratory_rate x/menit',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -992,9 +970,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$suhu_badan Celcius',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1014,9 +990,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$td_sis',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1036,9 +1010,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$td_dias',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1058,9 +1030,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$map',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1080,11 +1050,9 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
-                  '$tfu Cm',
+                  '$tfu',
                   style: greyTextStyle.copyWith(fontSize: 13),
                 ),
               ],
@@ -1102,9 +1070,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$jumlah_janin',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1124,9 +1090,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$kepala_masuk_pap',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1146,9 +1110,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$detak_jantung_janin',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1168,11 +1130,9 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
-                  '$taksiran_berat_janin Gram',
+                  '$taksiran_berat_janin',
                   style: greyTextStyle.copyWith(fontSize: 13),
                 ),
               ],
@@ -1180,28 +1140,26 @@ class ResultPeriksa extends StatelessWidget {
             const SizedBox(
               height: 5,
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Komplikasi Kehamilan :',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const SizedBox(
-                  width: 10,
-                ),
-                Text(
-                  '$komplikasi_kehamilan',
-                  style: greyTextStyle.copyWith(fontSize: 13),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.start,
+            //   children: [
+            //     Text(
+            //       'Komplikasi Kehamilan :',
+            //       style: blackTextStyle.copyWith(
+            //         fontSize: 13,
+            //         fontWeight: black,
+            //       ),
+            //     ),
+            //     const Spacer(),
+            //     Text(
+            //       '$komplikasi_kehamilan',
+            //       style: greyTextStyle.copyWith(fontSize: 13),
+            //     ),
+            //   ],
+            // ),
+            // const SizedBox(
+            //   height: 5,
+            // ),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -1212,11 +1170,9 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
-                  '$periksa_hb Gr/DI',
+                  '$periksa_hb',
                   style: greyTextStyle.copyWith(fontSize: 13),
                 ),
               ],
@@ -1234,9 +1190,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$periksa_protein_urin',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1256,9 +1210,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$periksa_reduksi_gula_darah',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1278,9 +1230,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$periksa_hiv',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1300,9 +1250,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$periksa_sifilis',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1322,9 +1270,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$periksa_hbsag',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1344,9 +1290,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$periksa_malaria',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1366,9 +1310,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$periksa_tbc',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1388,37 +1330,35 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$usg',
                   style: greyTextStyle.copyWith(fontSize: 13),
                 ),
               ],
             ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  'Letak Janin :',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const SizedBox(
-                  width: 10,
-                ),
-                Text(
-                  '$letak_janin',
-                  style: greyTextStyle.copyWith(fontSize: 13),
-                ),
-              ],
-            ),
+            // const SizedBox(
+            //   height: 5,
+            // ),
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.start,
+            //   children: [
+            //     Text(
+            //       'Letak Janin :',
+            //       style: blackTextStyle.copyWith(
+            //         fontSize: 13,
+            //         fontWeight: black,
+            //       ),
+            //     ),
+            //     const SizedBox(
+            //       width: 10,
+            //     ),
+            //     Text(
+            //       '$letak_janin',
+            //       style: greyTextStyle.copyWith(fontSize: 13),
+            //     ),
+            //   ],
+            // ),
             const SizedBox(
               height: 5,
             ),
@@ -1432,9 +1372,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$diagnosa',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1454,9 +1392,7 @@ class ResultPeriksa extends StatelessWidget {
                     fontWeight: black,
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+                const Spacer(),
                 Text(
                   '$keluhan_ibu',
                   style: greyTextStyle.copyWith(fontSize: 13),
@@ -1718,6 +1654,7 @@ class ResultKehamilanDetail extends StatelessWidget {
   var Nadi;
   var Respiratory;
   var Suhu;
+  var PemeriksaaFIsik;
   var TinggiFundusUteri;
   var JumlahJanin;
   final DetakJantung;
@@ -1756,15 +1693,16 @@ class ResultKehamilanDetail extends StatelessWidget {
     this.Nadi = 0,
     this.Respiratory = '',
     this.Suhu = 0,
+    this.PemeriksaaFIsik = '',
     this.TinggiFundusUteri = '',
     this.JumlahJanin = 0,
     this.DetakJantung = '',
     this.Presentasi = '',
     this.PosisiBagTerbawah = '',
     this.TaksiranBeratJanin = '',
-    this.HB = 0,
+    this.HB = '',
     this.ProteinUrin = '',
-    this.ReduksiGuladarah = 0,
+    this.ReduksiGuladarah = '',
     this.HIV = '',
     this.HBsAg = '',
     this.TBC = '',
@@ -1902,19 +1840,22 @@ class ResultKehamilanDetail extends StatelessWidget {
             const SizedBox(
               height: 5,
             ),
-            Text(
-              'Catatan Diagnosa :',
-              style: blackTextStyle.copyWith(
-                fontSize: 13,
-                fontWeight: black,
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              '$catatanDiagnosa',
-              style: greyTextStyle.copyWith(fontSize: 13),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  'Catatan Diagnosa :',
+                  style: blackTextStyle.copyWith(
+                    fontSize: 13,
+                    fontWeight: black,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  '$catatanDiagnosa',
+                  style: greyTextStyle.copyWith(fontSize: 13),
+                ),
+              ],
             ),
             const SizedBox(
               height: 20,
@@ -2145,15 +2086,13 @@ class ResultKehamilanDetail extends StatelessWidget {
               ),
             ),
             Container(
-              color: StatusGizi! < 23.5 ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
                     'Status Gizi',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        color: StatusGizi! < 23.5 ? Colors.black : null),
+                        fontSize: 13, fontWeight: black, color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2161,9 +2100,7 @@ class ResultKehamilanDetail extends StatelessWidget {
                     child: Text(
                       '$StatusGizi',
                       style: greyTextStyle.copyWith(
-                          fontSize: 13,
-                          color:
-                              StatusGizi! < 23.5 ? Colors.black : Colors.grey),
+                          fontSize: 13, color: Colors.grey),
                     ),
                   ),
                 ],
@@ -2173,15 +2110,13 @@ class ResultKehamilanDetail extends StatelessWidget {
               height: 5,
             ),
             Container(
-              color: TDSis! > 140 ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
                     'TD (Sis)',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        color: TDSis! > 140 ? Colors.black : Colors.grey),
+                        fontSize: 13, fontWeight: black, color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2189,8 +2124,7 @@ class ResultKehamilanDetail extends StatelessWidget {
                     child: Text(
                       '$TDSis',
                       style: greyTextStyle.copyWith(
-                          fontSize: 13,
-                          color: TDSis! > 140 ? Colors.black : Colors.grey),
+                          fontSize: 13, color: Colors.grey),
                     ),
                   ),
                 ],
@@ -2200,15 +2134,13 @@ class ResultKehamilanDetail extends StatelessWidget {
               height: 5,
             ),
             Container(
-              color: TDDa! < 70 ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
                     'TD (Da)',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        color: TDDa! < 70 ? Colors.black : Colors.grey),
+                        fontSize: 13, fontWeight: black, color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2216,8 +2148,7 @@ class ResultKehamilanDetail extends StatelessWidget {
                     child: Text(
                       '$TDDa',
                       style: greyTextStyle.copyWith(
-                          fontSize: 13,
-                          color: TDSis! < 70 ? Colors.black : Colors.grey),
+                          fontSize: 13, color: Colors.grey),
                     ),
                   ),
                 ],
@@ -2249,15 +2180,13 @@ class ResultKehamilanDetail extends StatelessWidget {
               height: 5,
             ),
             Container(
-              color: Suhu! > 36 ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
                     'Suhu',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        color: Suhu! > 36 ? Colors.black : Colors.grey),
+                        fontSize: 13, fontWeight: black, color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2265,8 +2194,31 @@ class ResultKehamilanDetail extends StatelessWidget {
                     child: Text(
                       '$Suhu C',
                       style: greyTextStyle.copyWith(
-                          fontSize: 13,
-                          color: Suhu! > 36 ? Colors.black : Colors.grey),
+                          fontSize: 13, color: Colors.grey),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Container(
+              color: Colors.white,
+              child: Row(
+                children: [
+                  Text(
+                    'Pemeriksaan Fisik',
+                    style: blackTextStyle.copyWith(
+                        fontSize: 13, fontWeight: black, color: Colors.black),
+                  ),
+                  const Spacer(),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 10),
+                    child: Text(
+                      '$PemeriksaaFIsik',
+                      style: greyTextStyle.copyWith(
+                          fontSize: 13, color: Colors.grey),
                     ),
                   ),
                 ],
@@ -2458,7 +2410,8 @@ class ResultKehamilanDetail extends StatelessWidget {
               height: 10,
             ),
             Container(
-              color: HB! < 11 ? Colors.red : Colors.white,
+              // color: HB! < 11 ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
@@ -2466,7 +2419,8 @@ class ResultKehamilanDetail extends StatelessWidget {
                     style: blackTextStyle.copyWith(
                         fontSize: 13,
                         fontWeight: black,
-                        color: HB! < 11 ? Colors.black : null),
+                        // color: HB! < 11 ? Colors.black : null),
+                        color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2475,7 +2429,8 @@ class ResultKehamilanDetail extends StatelessWidget {
                       '$HB',
                       style: greyTextStyle.copyWith(
                           fontSize: 13,
-                          color: HB! < 11 ? Colors.black : Colors.grey),
+                          // color: HB! < 11 ? Colors.black : Colors.grey),
+                          color: Colors.grey),
                     ),
                   ),
                 ],
@@ -2485,16 +2440,13 @@ class ResultKehamilanDetail extends StatelessWidget {
               height: 5,
             ),
             Container(
-              color: ProteinUrin! == '+' ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
                     'Protein Urin',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        color:
-                            ProteinUrin! == '+' ? Colors.black : Colors.grey),
+                        fontSize: 13, fontWeight: black, color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2502,9 +2454,7 @@ class ResultKehamilanDetail extends StatelessWidget {
                     child: Text(
                       '$ProteinUrin',
                       style: greyTextStyle.copyWith(
-                          fontSize: 13,
-                          color:
-                              ProteinUrin! == '+' ? Colors.black : Colors.grey),
+                          fontSize: 13, color: Colors.grey),
                     ),
                   ),
                 ],
@@ -2514,17 +2464,13 @@ class ResultKehamilanDetail extends StatelessWidget {
               height: 5,
             ),
             Container(
-              color: ReduksiGuladarah! > 140 ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
                     'Reduksi Guladarah',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        color: ReduksiGuladarah! > 140
-                            ? Colors.black
-                            : Colors.grey),
+                        fontSize: 13, fontWeight: black, color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2532,10 +2478,7 @@ class ResultKehamilanDetail extends StatelessWidget {
                     child: Text(
                       '$ReduksiGuladarah',
                       style: greyTextStyle.copyWith(
-                          fontSize: 13,
-                          color: ReduksiGuladarah! > 140
-                              ? Colors.black
-                              : Colors.grey),
+                          fontSize: 13, color: Colors.grey),
                     ),
                   ),
                 ],
@@ -2545,15 +2488,13 @@ class ResultKehamilanDetail extends StatelessWidget {
               height: 5,
             ),
             Container(
-              color: HIV! == '+' ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
                     'HIV',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        color: HIV! == '+' ? Colors.black : Colors.grey),
+                        fontSize: 13, fontWeight: black, color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2561,8 +2502,7 @@ class ResultKehamilanDetail extends StatelessWidget {
                     child: Text(
                       '$HIV',
                       style: greyTextStyle.copyWith(
-                          fontSize: 13,
-                          color: HIV! == '+' ? Colors.black : Colors.grey),
+                          fontSize: 13, color: Colors.grey),
                     ),
                   ),
                 ],
@@ -2572,15 +2512,13 @@ class ResultKehamilanDetail extends StatelessWidget {
               height: 5,
             ),
             Container(
-              color: HBsAg! == '+' ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
                     'HBsAg',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        color: HBsAg! == '+' ? Colors.black : Colors.grey),
+                        fontSize: 13, fontWeight: black, color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2588,8 +2526,7 @@ class ResultKehamilanDetail extends StatelessWidget {
                     child: Text(
                       '$HBsAg',
                       style: greyTextStyle.copyWith(
-                          fontSize: 13,
-                          color: HBsAg! == '+' ? Colors.black : Colors.grey),
+                          fontSize: 13, color: Colors.grey),
                     ),
                   ),
                 ],
@@ -2599,15 +2536,13 @@ class ResultKehamilanDetail extends StatelessWidget {
               height: 5,
             ),
             Container(
-              color: TBC! == '+' ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
                     'TBC',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        color: TBC! == '+' ? Colors.black : Colors.grey),
+                        fontSize: 13, fontWeight: black, color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2615,8 +2550,7 @@ class ResultKehamilanDetail extends StatelessWidget {
                     child: Text(
                       '$TBC',
                       style: greyTextStyle.copyWith(
-                          fontSize: 13,
-                          color: TBC! == '+' ? Colors.black : Colors.grey),
+                          fontSize: 13, color: Colors.grey),
                     ),
                   ),
                 ],
@@ -2648,15 +2582,13 @@ class ResultKehamilanDetail extends StatelessWidget {
               height: 5,
             ),
             Container(
-              color: Sifilis! == '+' ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
                     'Sifilis',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        color: Sifilis! == '+' ? Colors.black : Colors.grey),
+                        fontSize: 13, fontWeight: black, color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2664,8 +2596,7 @@ class ResultKehamilanDetail extends StatelessWidget {
                     child: Text(
                       '$Sifilis',
                       style: greyTextStyle.copyWith(
-                          fontSize: 13,
-                          color: Sifilis! == '+' ? Colors.black : Colors.grey),
+                          fontSize: 13, color: Colors.grey),
                     ),
                   ),
                 ],
@@ -2675,15 +2606,13 @@ class ResultKehamilanDetail extends StatelessWidget {
               height: 5,
             ),
             Container(
-              color: Malaria! == '+' ? Colors.red : Colors.white,
+              color: Colors.white,
               child: Row(
                 children: [
                   Text(
                     'Malaria',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        color: Malaria! == '+' ? Colors.black : Colors.grey),
+                        fontSize: 13, fontWeight: black, color: Colors.black),
                   ),
                   const Spacer(),
                   Padding(
@@ -2691,8 +2620,7 @@ class ResultKehamilanDetail extends StatelessWidget {
                     child: Text(
                       '$Malaria',
                       style: greyTextStyle.copyWith(
-                          fontSize: 13,
-                          color: Malaria! == '+' ? Colors.black : Colors.grey),
+                          fontSize: 13, color: Colors.grey),
                     ),
                   ),
                 ],

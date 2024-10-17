@@ -167,14 +167,18 @@ class KehamilanInputController extends GetxController {
       bbSebelumHamilController.text = k.bb_sebelum_hamil.toString();
       tBController.text = k.tb.toString();
       iMTController.text = k.imt.toString();
-      riwayatPersalinan.value = k.riwayat_persalinan.toString();
+      riwayatPersalinan.value = k.riwayat_persalinan != null
+          ? k.riwayat_persalinan.toString()
+          : 'Tidak ada';
       kehamilanController.text = k.kehamilan.toString();
       keguguranController.text = k.keguguran.toString();
       persalinanController.text = k.persalinan.toString();
       anakHidupController.text = k.anak_hidup.toString();
       selectedRiwayatKomplikasi.value = k.riwayat_komplikasi_persalinan;
       riwayatKomplikasiPersalinanLainnyaController.text =
-          k.riwayat_komplikasi_persalinan_lainnya.toString();
+          k.riwayat_komplikasi_persalinan_lainnya != null
+              ? k.riwayat_komplikasi_persalinan_lainnya.toString()
+              : '';
       selectedRiwayatPenyakit.value = k.riwayat_penyakit;
       riwayatPenyakitLainnyaController.text =
           k.riwayat_penyakit_lainnya.toString();

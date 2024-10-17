@@ -218,7 +218,7 @@ class PemeriksaanPage extends GetView<PemeriksaanController> {
                                   ? snapshot.data!.status_gizi.toString()
                                   : '',
                               pemeriksaan_fisik: snapshot.data != null
-                                  ? snapshot.data!.pemeriksaan_fisik.toString()
+                                  ? snapshot.data!.pemeriksaan_fisik ?? 'Normal'
                                   : '',
                               nadi: snapshot.data != null
                                   ? snapshot.data!.nadi.toString()
@@ -239,56 +239,66 @@ class PemeriksaanPage extends GetView<PemeriksaanController> {
                                   ? snapshot.data!.map.toString()
                                   : '',
                               tfu: snapshot.data != null
-                                  ? snapshot.data!.tfu.toString()
+                                  ? snapshot.data!.tfu ?? 'Belum diketahui'
                                   : '',
                               jumlah_janin: snapshot.data != null
-                                  ? snapshot.data!.jumlah_janin.toString()
+                                  ? snapshot.data!.jumlah_janin ??
+                                      'Belum diketahui'
                                   : '',
                               kepala_masuk_pap: snapshot.data != null
-                                  ? snapshot.data!.kepala_masuk_pap.toString()
+                                  ? snapshot.data!.kepala_masuk_pap ??
+                                      'Belum diketahui'
                                   : '',
                               detak_jantung_janin: snapshot.data != null
-                                  ? snapshot.data!.detak_jantung_janin
-                                      .toString()
+                                  ? snapshot.data!.detak_jantung_janin ??
+                                      'Belum diketahui'
                                   : '',
                               taksiran_berat_janin: snapshot.data != null
-                                  ? snapshot.data!.taksiran_berat_janin
-                                      .toString()
+                                  ? snapshot.data!.taksiran_berat_janin ??
+                                      'Belum diketahui'
                                   : '',
                               komplikasi_kehamilan: snapshot.data != null
-                                  ? snapshot.data!.komplikasi_kehamilan
+                                  ? snapshot.data!.komplikasi_kehamilan ??
+                                      'Tidak ada'
                                   : '',
                               periksa_hb: snapshot.data != null
-                                  ? snapshot.data!.periksa_hb.toString()
+                                  ? snapshot.data!.periksa_hb ??
+                                      'Tidak diperiksa'
                                   : '',
                               periksa_protein_urin: snapshot.data != null
-                                  ? snapshot.data!.periksa_protein_urin
-                                      .toString()
+                                  ? snapshot.data!.periksa_protein_urin ??
+                                      'Tidak diperiksa'
                                   : '',
                               periksa_reduksi_gula_darah: snapshot.data != null
-                                  ? snapshot.data!.periksa_reduksi_gula_darah
-                                      .toString()
+                                  ? snapshot.data!.periksa_reduksi_gula_darah ??
+                                      'Tidak diperiksa'
                                   : '',
                               periksa_hiv: snapshot.data != null
-                                  ? snapshot.data!.periksa_hiv.toString()
+                                  ? snapshot.data!.periksa_hiv ??
+                                      'Tidak diperiksa'
                                   : '',
                               periksa_sifilis: snapshot.data != null
-                                  ? snapshot.data!.periksa_sifilis.toString()
+                                  ? snapshot.data!.periksa_sifilis ??
+                                      'Tidak diperiksa'
                                   : '',
                               periksa_hbsag: snapshot.data != null
-                                  ? snapshot.data!.periksa_hbsag.toString()
+                                  ? snapshot.data!.periksa_hbsag ??
+                                      'Tidak diperiksa'
                                   : '',
                               periksa_malaria: snapshot.data != null
-                                  ? snapshot.data!.periksa_malaria.toString()
+                                  ? snapshot.data!.periksa_malaria ??
+                                      'Tidak diperiksa'
                                   : '',
                               periksa_tbc: snapshot.data != null
-                                  ? snapshot.data!.periksa_tbc.toString()
+                                  ? snapshot.data!.periksa_tbc ??
+                                      'Tidak diperiksa'
                                   : '',
                               usg: snapshot.data != null
-                                  ? snapshot.data!.usg.toString()
+                                  ? snapshot.data!.usg ?? 'Tidak diperiksa'
                                   : '',
                               letak_janin: snapshot.data != null
-                                  ? snapshot.data!.letak_janin.toString()
+                                  ? snapshot.data!.letak_janin ??
+                                      'Tidak diperiksa'
                                   : '',
                               diagnosa: snapshot.data != null
                                   ? snapshot.data!.diagnosa.toString()
