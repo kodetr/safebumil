@@ -9,6 +9,8 @@ class PeriksaDetail {
   var tanggal_anc;
   var tanggal_anc_selanjutnya;
   var diperiksa_oleh;
+  var nama_pemeriksa1;
+  var nama_pemeriksa2;
   var bb_sekarang;
   var status_gizi;
   var pemeriksaan_fisik;
@@ -49,6 +51,8 @@ class PeriksaDetail {
     this.tanggal_anc,
     this.tanggal_anc_selanjutnya,
     this.diperiksa_oleh,
+    this.nama_pemeriksa1,
+    this.nama_pemeriksa2,
     this.bb_sekarang,
     this.status_gizi,
     this.pemeriksaan_fisik,
@@ -90,6 +94,8 @@ class PeriksaDetail {
     tanggal_anc = json['tanggal_anc'];
     tanggal_anc_selanjutnya = json['tanggal_anc_selanjutnya'];
     diperiksa_oleh = json['diperiksa_oleh'];
+    nama_pemeriksa1 = json['nama_pemeriksa1'];
+    nama_pemeriksa2 = json['nama_pemeriksa2'];
     bb_sekarang = json['bb_sekarang'];
     status_gizi = json['status_gizi'];
     pemeriksaan_fisik = json['pemeriksaan_fisik'];
@@ -132,6 +138,8 @@ class PeriksaDetail {
     data['tanggal_anc'] = tanggal_anc;
     data['tanggal_anc_selanjutnya'] = tanggal_anc_selanjutnya;
     data['diperiksa_oleh'] = diperiksa_oleh;
+    data['nama_pemeriksa1'] = nama_pemeriksa1;
+    data['nama_pemeriksa2'] = nama_pemeriksa2;
     data['bb_sekarang'] = bb_sekarang;
     data['status_gizi'] = status_gizi;
     data['pemeriksaan_fisik'] = pemeriksaan_fisik;

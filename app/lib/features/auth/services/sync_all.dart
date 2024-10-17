@@ -26,8 +26,8 @@ class SyncAll extends GetConnect with CacheManager {
     //   await Future.delayed(const Duration(seconds: 2));
     //   await saveDesaToSQLite(await fetchDesaFromServer());
     //   await Future.delayed(const Duration(seconds: 2));
-    //   await saveKaderToSQLite(await fetchKaderFromServer());
-    //   await Future.delayed(const Duration(seconds: 2));
+    // await saveKaderToSQLite(await fetchKaderFromServer());
+    // await Future.delayed(const Duration(seconds: 2));
     //   await savePuskesmasToSQLite(await fetchPuskesmasFromServer());
     await Future.delayed(const Duration(seconds: 2));
     await savePasienToSQLite(await fetchPasienFromServer());
@@ -156,6 +156,7 @@ class SyncAll extends GetConnect with CacheManager {
           'Authorization': 'Bearer $token',
         },
       );
+      print(response.body);
       if (response.statusCode == 200) {
         final List<dynamic> jsonData = jsonDecode(response.body)['data'];
         print('kader server');

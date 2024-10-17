@@ -44,12 +44,12 @@ class _DownloadDataState extends State<DownloadData> {
         children: [
           // _buildListItem(context, 0, 'Kecamatan'),
           // _buildListItem(context, 1, 'Desa'),
-          // _buildListItem(context, 2, 'Kader'),
+          _buildListItem(context, 0, 'Kader'),
           // _buildListItem(context, 3, 'Puskesmas'),
-          _buildListItem(context, 0, 'Pasien'),
-          _buildListItem(context, 1, 'Kehamilan'),
-          _buildListItem(context, 2, 'Periksa'),
-          _buildListItem(context, 3, 'Periksa Detail'),
+          _buildListItem(context, 1, 'Pasien'),
+          _buildListItem(context, 2, 'Kehamilan'),
+          _buildListItem(context, 3, 'Periksa'),
+          _buildListItem(context, 4, 'Periksa Detail'),
         ],
       ),
 
@@ -91,23 +91,23 @@ class _DownloadDataState extends State<DownloadData> {
                 // } else if (index == 1) {
                 //   await getData
                 //       .saveDesaToSQLite(await getData.fetchDesaFromServer());
-                // } else if (index == 2) {
-                //   await getData
-                //       .saveKaderToSQLite(await getData.fetchKaderFromServer());
-                // } else if (index == 3) {
-                //   await getData.savePuskesmasToSQLite(
-                //       await getData.fetchPuskesmasFromServer());
-                // } else
                 if (index == 0) {
+                  await getData
+                      .saveKaderToSQLite(await getData.fetchKaderFromServer());
+                  // } else if (index == 3) {
+                  //   await getData.savePuskesmasToSQLite(
+                  //       await getData.fetchPuskesmasFromServer());
+                  // } else
+                } else if (index == 1) {
                   await getData.savePasienToSQLite(
                       await getData.fetchPasienFromServer());
-                } else if (index == 1) {
+                } else if (index == 2) {
                   await getData.saveKehamilanToSQLite(
                       await getData.fetchKehamilanFromServer());
-                } else if (index == 2) {
+                } else if (index == 3) {
                   await getData.savePeriksaToSQLite(
                       await getData.fetchPeriksaFromServer());
-                } else if (index == 3) {
+                } else if (index == 4) {
                   await getData.savePeriksaDetailToSQLite(
                       await getData.fetchPeriksaDetailFromServer());
                 }

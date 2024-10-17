@@ -197,6 +197,7 @@ class ResultKehamilan extends StatelessWidget {
   final String? title_button;
   final bool? lahir;
   final bool? abortus;
+  final bool? statusAbortus;
   final VoidCallback? onTap;
   final VoidCallback? onTap_abortus;
   final VoidCallback? onTap_lahir;
@@ -223,6 +224,7 @@ class ResultKehamilan extends StatelessWidget {
     this.title_button = 'Ubah Data',
     this.lahir = false,
     this.abortus = false,
+    this.statusAbortus,
     this.onTap,
     this.onTap_abortus,
     this.onTap_lahir,
@@ -587,7 +589,32 @@ class ResultKehamilan extends StatelessWidget {
                 ),
               ],
             ),
-
+            const SizedBox(
+              height: 5,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  'Status :',
+                  style: blackTextStyle.copyWith(
+                    fontSize: 13,
+                    fontWeight: black,
+                  ),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                Text(
+                  statusAbortus == true ? 'Abortus' : 'Tidak Abortus',
+                  style: greyTextStyle.copyWith(
+                    fontSize: 13,
+                    color: statusAbortus == true ? Colors.red : Colors.grey,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
             // const SizedBox(
             //   height: 5,
             // ),
@@ -1636,8 +1663,14 @@ class ResultListKehamilan extends StatelessWidget {
 }
 
 class ResultKehamilanDetail extends StatelessWidget {
-  var diperiksaOleh;
-  var namaPemeriksa;
+  var namaIbu;
+  var kecamatan;
+  var alamat;
+  var puskesmas;
+  var pemeriksa1;
+  var namaPemeriksa1;
+  var pemeriksa2;
+  var namaPemeriksa2;
   var keluhanibu;
   var catatanDiagnosa;
   var KunjunganKe;
@@ -1675,8 +1708,14 @@ class ResultKehamilanDetail extends StatelessWidget {
 
   ResultKehamilanDetail({
     super.key,
-    this.diperiksaOleh = '',
-    this.namaPemeriksa = '',
+    this.namaIbu = '',
+    this.kecamatan = '',
+    this.alamat = '',
+    this.puskesmas = '',
+    this.pemeriksa1 = '',
+    this.namaPemeriksa1 = '',
+    this.pemeriksa2 = '',
+    this.namaPemeriksa2 = '',
     this.keluhanibu = '',
     this.catatanDiagnosa = '',
     this.KunjunganKe = '',
@@ -1715,919 +1754,1018 @@ class ResultKehamilanDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: 155,
-      margin: const EdgeInsets.only(
-        bottom: 20,
-        top: 10,
-      ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 14,
-      ),
-      decoration: BoxDecoration(
-        color: whiteColor,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          width: 2,
-          color: whiteColor,
-        ),
-      ),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'NAKES',
-              style: blackTextStyle.copyWith(
-                fontSize: 15,
-                fontWeight: extraBold,
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            const Divider(color: Colors.grey),
-            const SizedBox(
-              height: 10,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Diperiksa Oleh',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$diperiksaOleh',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Nama Pemeriksa',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$namaPemeriksa',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Desa',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$Desa',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Keluhan ibu',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$keluhanibu',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  'Catatan Diagnosa :',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  '$catatanDiagnosa',
-                  style: greyTextStyle.copyWith(fontSize: 13),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Text(
-              'DATA ANC',
-              style: blackTextStyle.copyWith(
-                fontSize: 15,
-                fontWeight: extraBold,
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            const Divider(color: Colors.grey),
-            const SizedBox(
-              height: 10,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Kunjungan Ke',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$KunjunganKe',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Usia Kehamilan',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$UsiaKehamilan Minggu',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Trimester',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$Trimester',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Tgl ANC',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$TglANC',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Tgl ANC Selanjutnya',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$TglANCSelanjutnya',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Lokasi Screening',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$LokasiScreening',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Text(
-              'PEMERIKSAAN ANTROPOMETRI & FISIK',
-              style: blackTextStyle.copyWith(
-                fontSize: 15,
-                fontWeight: extraBold,
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            const Divider(color: Colors.grey),
-            const SizedBox(
-              height: 10,
-            ),
-            Row(
-              children: [
-                Text(
-                  'TB',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$TB Cm',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'BB',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$BB Kg',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            height: 130,
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                color: Colors.green[100]),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'MAP',
+                    'Detai kehamilan ibu : $namaIbu',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black),
+                      fontSize: 13,
+                    ),
                   ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$MAP',
-                      style: greyTextStyle.copyWith(
-                        fontSize: 13,
-                      ),
+                  Text(
+                    'Desa : $Desa',
+                    style: blackTextStyle.copyWith(
+                      fontSize: 13,
+                    ),
+                  ),
+                  Text(
+                    'Kecamatan : $kecamatan',
+                    style: blackTextStyle.copyWith(
+                      fontSize: 13,
+                    ),
+                  ),
+                  Text(
+                    'Alamat : $alamat',
+                    style: blackTextStyle.copyWith(
+                      fontSize: 13,
+                    ),
+                  ),
+                  Text(
+                    'Puskesmas : $puskesmas',
+                    style: blackTextStyle.copyWith(
+                      fontSize: 13,
                     ),
                   ),
                 ],
               ),
             ),
-            Container(
-              color: Colors.white,
-              child: Row(
+          ),
+          Container(
+            width: 155,
+            margin: const EdgeInsets.only(
+              bottom: 20,
+              top: 10,
+            ),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 14,
+              vertical: 14,
+            ),
+            decoration: BoxDecoration(
+              color: whiteColor,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                width: 2,
+                color: whiteColor,
+              ),
+            ),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.vertical,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Status Gizi',
+                    'NAKES',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$StatusGizi',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
+                      fontSize: 15,
+                      fontWeight: extraBold,
                     ),
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              color: Colors.white,
-              child: Row(
-                children: [
-                  Text(
-                    'TD (Sis)',
-                    style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
+                  const SizedBox(
+                    height: 5,
                   ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$TDSis',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
-                    ),
+                  const Divider(color: Colors.grey),
+                  const SizedBox(
+                    height: 10,
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              color: Colors.white,
-              child: Row(
-                children: [
-                  Text(
-                    'TD (Da)',
-                    style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$TDDa',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Respiratory',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$Respiratory x/menit',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              color: Colors.white,
-              child: Row(
-                children: [
-                  Text(
-                    'Suhu',
-                    style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$Suhu C',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              color: Colors.white,
-              child: Row(
-                children: [
-                  Text(
-                    'Pemeriksaan Fisik',
-                    style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$PemeriksaaFIsik',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Nadi',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$Nadi x/menit',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Text(
-              'PEMERIKSAAN KEHAMILAN',
-              style: blackTextStyle.copyWith(
-                fontSize: 15,
-                fontWeight: extraBold,
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            const Divider(color: Colors.grey),
-            const SizedBox(
-              height: 10,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Tinggi Fundus Uteri',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$TinggiFundusUteri',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Jumlah Janin',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$JumlahJanin',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Detak Jantung',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$DetakJantung',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Presentasi',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$Presentasi',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Posisi Bag. Terbawah',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$PosisiBagTerbawah',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'Taksiran Berat Janin',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$TaksiranBeratJanin',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Text(
-              'PEMERIKSAAN LAB',
-              style: blackTextStyle.copyWith(
-                fontSize: 15,
-                fontWeight: extraBold,
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            const Divider(color: Colors.grey),
-            const SizedBox(
-              height: 10,
-            ),
-            Container(
-              // color: HB! < 11 ? Colors.red : Colors.white,
-              color: Colors.white,
-              child: Row(
-                children: [
-                  Text(
-                    'HB',
-                    style: blackTextStyle.copyWith(
-                        fontSize: 13,
-                        fontWeight: black,
-                        // color: HB! < 11 ? Colors.black : null),
-                        color: Colors.black),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$HB',
-                      style: greyTextStyle.copyWith(
+                  Row(
+                    children: [
+                      Text(
+                        'Pemeriksa 1',
+                        style: blackTextStyle.copyWith(
                           fontSize: 13,
-                          // color: HB! < 11 ? Colors.black : Colors.grey),
-                          color: Colors.grey),
-                    ),
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$pemeriksa1',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              color: Colors.white,
-              child: Row(
-                children: [
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Nama Pemeriksa 1',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$namaPemeriksa1',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Pemeriksa 2',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$pemeriksa2',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Nama Pemeriksa 2',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$namaPemeriksa2',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Keluhan ibu',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$keluhanibu',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Catatan Diagnosa :',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '$catatanDiagnosa',
+                        style: greyTextStyle.copyWith(fontSize: 13),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
                   Text(
-                    'Protein Urin',
+                    'DATA ANC',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$ProteinUrin',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
+                      fontSize: 15,
+                      fontWeight: extraBold,
                     ),
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              color: Colors.white,
-              child: Row(
-                children: [
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  const Divider(color: Colors.grey),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Kunjungan Ke',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$KunjunganKe',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Usia Kehamilan',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$UsiaKehamilan Minggu',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Trimester',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$Trimester',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Tgl ANC',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$TglANC',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Tgl ANC Selanjutnya',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$TglANCSelanjutnya',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Lokasi Screening',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$LokasiScreening',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
                   Text(
-                    'Reduksi Guladarah',
+                    'PEMERIKSAAN ANTROPOMETRI & FISIK',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$ReduksiGuladarah',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
+                      fontSize: 15,
+                      fontWeight: extraBold,
                     ),
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              color: Colors.white,
-              child: Row(
-                children: [
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  const Divider(color: Colors.grey),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'TB',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$TB Cm',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'BB',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$BB Kg',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    child: Row(
+                      children: [
+                        Text(
+                          'MAP',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13, fontWeight: black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$MAP',
+                            style: greyTextStyle.copyWith(
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'Status Gizi',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$StatusGizi',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'TD (Sis)',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$TDSis',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'TD (Da)',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$TDDa',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Respiratory',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$Respiratory x/menit',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'Suhu',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$Suhu C',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'Pemeriksaan Fisik',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$PemeriksaaFIsik',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Nadi',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$Nadi x/menit',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
                   Text(
-                    'HIV',
+                    'PEMERIKSAAN KEHAMILAN',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$HIV',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
+                      fontSize: 15,
+                      fontWeight: extraBold,
                     ),
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              color: Colors.white,
-              child: Row(
-                children: [
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  const Divider(color: Colors.grey),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Tinggi Fundus Uteri',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$TinggiFundusUteri',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Jumlah Janin',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$JumlahJanin',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Detak Jantung',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$DetakJantung',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Presentasi',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$Presentasi',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Posisi Bag. Terbawah',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$PosisiBagTerbawah',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Taksiran Berat Janin',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$TaksiranBeratJanin',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
                   Text(
-                    'HBsAg',
+                    'PEMERIKSAAN LAB',
                     style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
+                      fontSize: 15,
+                      fontWeight: extraBold,
+                    ),
                   ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$HBsAg',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  const Divider(color: Colors.grey),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Container(
+                    // color: HB! < 11 ? Colors.red : Colors.white,
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'HB',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              // color: HB! < 11 ? Colors.black : null),
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$HB',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13,
+                                // color: HB! < 11 ? Colors.black : Colors.grey),
+                                color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'Protein Urin',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$ProteinUrin',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'Reduksi Guladarah',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$ReduksiGuladarah',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'HIV',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$HIV',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'HBsAg',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$HBsAg',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'TBC',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$TBC',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'USG',
+                        style: blackTextStyle.copyWith(
+                          fontSize: 13,
+                          fontWeight: black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          '$USG',
+                          style: greyTextStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'Sifilis',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$Sifilis',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Container(
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          'Malaria',
+                          style: blackTextStyle.copyWith(
+                              fontSize: 13,
+                              fontWeight: black,
+                              color: Colors.black),
+                        ),
+                        const Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Text(
+                            '$Malaria',
+                            style: greyTextStyle.copyWith(
+                                fontSize: 13, color: Colors.grey),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              color: Colors.white,
-              child: Row(
-                children: [
-                  Text(
-                    'TBC',
-                    style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$TBC',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Text(
-                  'USG',
-                  style: blackTextStyle.copyWith(
-                    fontSize: 13,
-                    fontWeight: black,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    '$USG',
-                    style: greyTextStyle.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              color: Colors.white,
-              child: Row(
-                children: [
-                  Text(
-                    'Sifilis',
-                    style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$Sifilis',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Container(
-              color: Colors.white,
-              child: Row(
-                children: [
-                  Text(
-                    'Malaria',
-                    style: blackTextStyle.copyWith(
-                        fontSize: 13, fontWeight: black, color: Colors.black),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Text(
-                      '$Malaria',
-                      style: greyTextStyle.copyWith(
-                          fontSize: 13, color: Colors.grey),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

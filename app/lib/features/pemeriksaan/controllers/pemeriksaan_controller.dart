@@ -137,6 +137,17 @@ class PemeriksaanController extends GetxController with CacheManager {
     }
   }
 
+  Future<List<Map<String, dynamic>>> getPasien() async {
+    Database db = await database.db;
+
+    List<Map<String, dynamic>> dataKehamilan = await db.query("tbl_kehamilan",
+        where: 'id=?', whereArgs: [await PrefKehamilan.readIdKehamilan()]);
+
+    List<Map<String, dynamic>> dataPasien = await db.query("tbl_pasien",
+        where: 'id=?', whereArgs: [dataKehamilan[0]['pasien_id']]);
+    return dataPasien;
+  }
+
   Future<String> getNamaPemeriksa() async {
     Database db = await database.db;
 
@@ -148,11 +159,32 @@ class PemeriksaanController extends GetxController with CacheManager {
     return dataPasien[0]['nama'];
   }
 
-  Future<String> getDesa(dynamic idPuskesmas) async {
+  // Future<String> getDesa(dynamic idPuskesmas) async {
+  //   Database db = await database.db;
+  //   List<Map<String, dynamic>> dataPeriksa = await db
+  //       .query("tbl_desa", where: 'puskesmas_id=?', whereArgs: [idPuskesmas]);
+  //   return dataPeriksa[0]['desa'];
+  // }
+
+  Future<List<Map<String, dynamic>>> getDesa(dynamic desaId) async {
+    Database db = await database.db;
+    List<Map<String, dynamic>> dataPeriksa =
+        await db.query("tbl_desa", where: 'id=?', whereArgs: [desaId]);
+    return dataPeriksa;
+  }
+
+  Future<List<Map<String, dynamic>>> getPuskesmas(dynamic idPuskesmas) async {
     Database db = await database.db;
     List<Map<String, dynamic>> dataPeriksa = await db
-        .query("tbl_desa", where: 'puskesmas_id=?', whereArgs: [idPuskesmas]);
-    return dataPeriksa[0]['desa'];
+        .query("tbl_puskesmas", where: 'id=?', whereArgs: [idPuskesmas]);
+    return dataPeriksa;
+  }
+
+  Future<List<Map<String, dynamic>>> getKecamatan(dynamic idPuskesmas) async {
+    Database db = await database.db;
+    List<Map<String, dynamic>> dataPeriksa = await db
+        .query("tbl_kecamatan", where: 'id=?', whereArgs: [idPuskesmas]);
+    return dataPeriksa;
   }
 
   Future<int> getTingkatResiko(String tingkatResiko) async {
@@ -179,6 +211,8 @@ class PemeriksaanController extends GetxController with CacheManager {
         trimester: item[0]['trimester'],
         kunjungan: item[0]['kunjungan'],
         diperiksa_oleh: item[0]['diperiksa_oleh'],
+        nama_pemeriksa1: item[0]['nama_pemeriksa1'],
+        nama_pemeriksa2: item[0]['nama_pemeriksa2'],
         bb_sekarang: item[0]['bb_sekarang'],
         status_gizi: item[0]['status_gizi'],
         pemeriksaan_fisik: item[0]['pemeriksaan_fisik'],
@@ -246,19 +280,19 @@ class PemeriksaanController extends GetxController with CacheManager {
     );
   }
 
-  Future<Kader> getKader(int idKader) async {
+  Future<List<Map<String, dynamic>>> getKader(int idKader) async {
     Database db = await database.db;
 
     List<Map<String, dynamic>> item =
         await db.query("tbl_kader", where: 'id=?', whereArgs: [idKader]);
-
-    if (item.isNotEmpty) {
-      return Kader(
-        nama: item[0]['tb'] ?? 0,
-      );
-    } else {
-      return Kader(nama: '');
-    }
+    return item;
+    // if (item.isNotEmpty) {
+    //   return Kader(
+    //     nama: item[0]['tb'] ?? 0,
+    //   );
+    // } else {
+    //   return Kader(nama: '');
+    // }
   }
 
   Future<void> getAllKehamilan() async {
@@ -413,6 +447,8 @@ class PemeriksaanController extends GetxController with CacheManager {
             tanggal_anc: jsonData['tanggal_anc'],
             tanggal_anc_selanjutnya: jsonData['tanggal_anc_selanjutnya'],
             diperiksa_oleh: jsonData['diperiksa_oleh'],
+            // nama_pemeriksa1: jsonData['nama_pemeriksa1'],
+            // nama_pemeriksa2: jsonData['nama_pemeriksa2'],
             bb_sekarang: jsonData['bb_sekarang'],
             status_gizi: jsonData['status_gizi'],
             pemeriksaan_fisik: jsonData['pemeriksaan_fisik'],
@@ -476,6 +512,8 @@ class PemeriksaanController extends GetxController with CacheManager {
             "tanggal_anc": item.tanggal_anc,
             "tanggal_anc_selanjutnya": item.tanggal_anc_selanjutnya,
             "diperiksa_oleh": item.diperiksa_oleh,
+            // "nama_pemeriksa1": item.nama_pemeriksa1,
+            // "nama_pemeriksa2": item.nama_pemeriksa2,
             "bb_sekarang": item.bb_sekarang,
             "status_gizi": item.status_gizi,
             "pemeriksaan_fisik": item.pemeriksaan_fisik,
@@ -562,6 +600,8 @@ class PemeriksaanController extends GetxController with CacheManager {
               'trimester': el2['trimester'].toString(),
               'kunjungan': el2['kunjungan'].toString(),
               'diperiksa_oleh': el2['diperiksa_oleh'].toString(),
+              // 'nama_pemeriksa1': el2['nama_pemeriksa1'].toString(),
+              // 'nama_pemeriksa2': el2['nama_pemeriksa2'].toString(),
               'bb_sekarang': el2['bb_sekarang'].toString(),
               'status_gizi': el2['status_gizi'].toString(),
               'pemeriksaan_fisik': el2['pemeriksaan_fisik'].toString(),
@@ -655,6 +695,7 @@ class PemeriksaanController extends GetxController with CacheManager {
   void onInit() {
     getAllPeriksa();
     getAbortusDanLahir();
+
     // getPeriksaAllAndDetail();
     super.onInit();
   }

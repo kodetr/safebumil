@@ -249,6 +249,7 @@ class KehamilanPage extends GetView<KehamilanController> {
                                         Get.toNamed(Routes.KEHAMILANINPUT,
                                             arguments: k);
                                       },
+                                      statusAbortus: controller.abortus.value,
                                       abortus: controller.abortus.value == true
                                           ? false
                                           : true,

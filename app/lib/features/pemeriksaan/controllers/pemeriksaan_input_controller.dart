@@ -22,7 +22,7 @@ class PemeriksaanInputController extends GetxController with CacheManager {
   final PemeriksaanController pemeriksaanC = Get.find();
 
   RxBool isLoading = false.obs;
-  // RxList<Kader> allKader = <Kader>[].obs;
+  RxList<Kader> allKader = <Kader>[].obs;
   Kader selectedIdPemeriksa = Kader();
   final namaIbuController = TextEditingController();
   final hPHTController = TextEditingController();
@@ -60,7 +60,7 @@ class PemeriksaanInputController extends GetxController with CacheManager {
   final komplikasiKehamilanLainnyaController = TextEditingController();
   RxString komplikasiKehamilanlainnya = ''.obs;
 
-  // final kader = ''.obs;
+  final kader = ''.obs;
   RxInt usiaIbu = 0.obs;
   RxDouble imt = 0.0.obs;
 
@@ -1065,20 +1065,21 @@ class PemeriksaanInputController extends GetxController with CacheManager {
     }
   }
 
-  // Future<void> getAllKader() async {
-  //   Database db = await database.db;
-  //   List<Map<String, dynamic>> data = await db.query(
-  //     "tbl_kader",
-  //   );
+  Future<void> getAllKader() async {
+    Database db = await database.db;
+    List<Map<String, dynamic>> data = await db.query(
+      "tbl_kader",
+      // where: 'nama=?', whereArgs: [namaPemeriksa1Controller.text]
+    );
 
-  //   if (data.isNotEmpty) {
-  //     allKader(Kader.toJsonList(data));
-  //     allKader.refresh();
-  //   } else {
-  //     allKader.clear();
-  //     allKader.refresh();
-  //   }
-  // }
+    if (data.isNotEmpty) {
+      allKader(Kader.toJsonList(data));
+      allKader.refresh();
+    } else {
+      allKader.clear();
+      allKader.refresh();
+    }
+  }
 
   DateTime calculateNextANCVisit(
       DateTime currentVisitDate, int gestationalAgeInWeeks, int sis, int dias) {
