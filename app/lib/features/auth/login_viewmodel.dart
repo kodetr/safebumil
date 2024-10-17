@@ -42,7 +42,7 @@ class LoginViewModel extends GetxController {
   Future<void> loginUser(
       BuildContext context, String email, String password) async {
     SmartDialog.showLoading();
-    SyncAll().getAllData(); // TODO SINKRON semua data
+    // SyncAll().getAllData(); // TODO SINKRON semua data
     final response = await _loginService
         .fetchLogin(LoginRequestModel(email: email, password: password));
 

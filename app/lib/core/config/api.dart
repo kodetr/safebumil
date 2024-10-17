@@ -1,6 +1,6 @@
 class Api {
-  static const _host = 'https://pekanpagi.id/api/v1';
-  // static const _host = 'http://116.193.191.2/api/v1';
+  // static const _host = 'https://pekanpagi.id/api/v1';
+  static const _host = 'http://116.193.191.2/api/v1';
   static const login = '$_host/login';
   static const user = '$_host/user';
   static const pasien = '$_host/pasien';

@@ -261,45 +261,46 @@ class SyncAll extends GetConnect with CacheManager {
     final url = Uri.parse(Api.pasien);
     final token = getToken();
 
-    try {
-      final response = await http.get(
-        url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-      if (response.statusCode == 200) {
-        final List<dynamic> jsonData = jsonDecode(response.body)['data'];
-        print('pasien server');
-        return List.generate(jsonData.length, (i) {
-          return Pasien(
-            id: jsonData[i]['id'],
-            nama: jsonData[i]['nama'],
-            bpjs: jsonData[i]['bpjs'],
-            nik: jsonData[i]['nik'],
-            no_kk: jsonData[i]['no_kk'],
-            no_hp: jsonData[i]['no_hp'],
-            nama_suami: jsonData[i]['nama_suami'],
-            no_hp_suami: jsonData[i]['no_hp_suami'],
-            usia_menikah_pertama: jsonData[i]['usia_menikah_pertama'],
-            pernikahan_ke: jsonData[i]['pernikahan_ke'],
-            alamat: jsonData[i]['alamat'],
-            tanggal_lahir: jsonData[i]['tanggal_lahir'],
-            desa_id: jsonData[i]['desa_id'],
-            lat: jsonData[i]['lat'].toString(),
-            long: jsonData[i]['long'].toString(),
-            gol_darah: jsonData[i]['gol_darah'],
-            rhesus: jsonData[i]['rhesus'],
-          );
-        });
-      } else {
-        throw Exception('Failed to load data from server');
-      }
-    } catch (e) {
-      throw Exception('Jaringan Error : $e');
+    // try {
+    final response = await http.get(
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+    print(response.body);
+    if (response.statusCode == 200) {
+      final List<dynamic> jsonData = jsonDecode(response.body)['data'];
+      print('pasien server');
+      return List.generate(jsonData.length, (i) {
+        return Pasien(
+          id: jsonData[i]['id'],
+          nama: jsonData[i]['nama'],
+          bpjs: jsonData[i]['bpjs'],
+          nik: jsonData[i]['nik'],
+          no_kk: jsonData[i]['no_kk'],
+          no_hp: jsonData[i]['no_hp'],
+          nama_suami: jsonData[i]['nama_suami'],
+          no_hp_suami: jsonData[i]['no_hp_suami'],
+          usia_menikah_pertama: jsonData[i]['usia_menikah_pertama'],
+          pernikahan_ke: jsonData[i]['pernikahan_ke'],
+          alamat: jsonData[i]['alamat'],
+          tanggal_lahir: jsonData[i]['tanggal_lahir'],
+          desa_id: jsonData[i]['desa_id'],
+          lat: jsonData[i]['lat'].toString(),
+          long: jsonData[i]['long'].toString(),
+          gol_darah: jsonData[i]['gol_darah'],
+          rhesus: jsonData[i]['rhesus'],
+        );
+      });
+    } else {
+      throw Exception('Failed to load data from server');
     }
+    // } catch (e) {
+    //   throw Exception('Jaringan Error : $e');
+    // }
   }
 
 // ! ---------------------------------------------------------------------------

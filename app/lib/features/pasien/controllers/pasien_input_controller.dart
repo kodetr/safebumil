@@ -1,3 +1,6 @@
+import 'dart:math';
+import 'dart:io';
+
 import 'package:app/core/helper/sql_helper.dart';
 import 'package:app/core/shared/pref_pasien.dart';
 import 'package:app/core/util/auth_manager.dart';
@@ -11,6 +14,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:location/location.dart';
+import 'package:uuid/uuid.dart';
 
 class PasienInputController extends GetxController {
   final AuthenticationManager _authmanager = Get.put(AuthenticationManager());
@@ -178,10 +182,15 @@ class PasienInputController extends GetxController {
         if (exists) {
           CustomSnackBar.showToast(context, "Nik sudah terdaftar");
         } else {
+          // var uuid = const Uuid();
+          // var uniqueId = uuid.v4();
+          var uniqueId = generateNumericUniqueId();
+          print('id pasien : $uniqueId');
+
           await db.insert(
             'tbl_pasien',
             {
-              // "id": idPasien.value,
+              "id": uniqueId,
               "no_kk": nomorKartuKeluargaControl.text,
               "nik": nomorKTPNIKControl.text,
               "nama": namaIbuControl.text,
@@ -205,11 +214,12 @@ class PasienInputController extends GetxController {
           );
 
           CustomSnackBar.showToast(context, "Berhasil disimpan");
+          clear();
         }
       }
 
       isLoading.value = false;
-      clear();
+
       loadData();
       await pasienC.searchItems('');
 
@@ -251,6 +261,14 @@ class PasienInputController extends GetxController {
       allPuskesmas.clear();
       allPuskesmas.refresh();
     }
+  }
+
+  String generateNumericUniqueId() {
+    var random = Random();
+    var timestamp =
+        DateTime.now().millisecondsSinceEpoch; // Timestamp dalam milidetik
+    var randomNumber = random.nextInt(100000); // Angka acak lima digit
+    return '$timestamp$randomNumber';
   }
 
   Future<void> getAllDesa() async {

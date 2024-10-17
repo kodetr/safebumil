@@ -194,25 +194,116 @@ class PasienController extends GetxController with CacheManager {
     try {
       List localIds = await getAllIds();
       // log('$localIds');
-
+      List saveAllUpdate = [];
+      List saveAllCreate = [];
+      // int existsOnServer = await checkIdOnServer(1835);
       for (var item in localIds) {
-        bool existsOnServer = await checkIdOnServer(item['id']);
-        // log('$existsOnServer');
+        int existsOnServer = await checkIdOnServer(item['id']);
+        // log('${item['id']} == $existsOnServer');
 
-        if (existsOnServer) {
-          log('ID ${item['id']} sudah ada di server.');
+        if (existsOnServer == item['id']) {
+          // saveAllDataPasienToServer(item, true);
+          log('ID $existsOnServer - ${item['id']} - ${item['nama']} sudah ada di server.');
           // update
-          saveAllDataPasienToServer(item, true);
+          saveAllUpdate.add(item);
         } else {
-          log('ID ${item['id']} belum ada di server.');
+          // saveAllDataPasienToServer(item, false);
+          log('ID $existsOnServer - ${item['id']} - ${item['nama']} belum ada di server.');
           // create
-          saveAllDataPasienToServer(item, false);
+          saveAllCreate.add(item);
         }
       }
+
+      log('Create : $saveAllCreate');
+      saveAllDataPasienToServerCreate(saveAllCreate);
+      log('---------------------------------');
+      saveAllDataPasienToServerUpdate(saveAllUpdate);
+      log('Update : $saveAllUpdate');
     } catch (e) {
       throw Exception('Jaringan Error : $e');
     }
     SmartDialog.dismiss();
+  }
+
+  Future<void> saveAllDataPasienToServerCreate(List itemAll) async {
+    final baseURL = Uri.parse(Api.pasienSync);
+    final token = getToken();
+
+    for (var item in itemAll) {
+      var response = await http.post(
+        baseURL,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // body: jsonEncode(dataAll),
+        body: jsonEncode({
+          'nama': item['nama'],
+          'nik': item['nik'],
+          'no_kk': item['no_kk'],
+          'no_hp': item['no_hp'],
+          'nama_suami': item['nama_suami'],
+          'no_hp_suami': item['no_hp_suami'],
+          'alamat': item['alamat'],
+          'tanggal_lahir': item['tanggal_lahir'],
+          'desa_id': item['desa_id'],
+          'lat': item['lat'],
+          'long': item['long'],
+          'gol_darah': item['gol_darah'],
+          'rhesus': item['rhesus'],
+          'bpjs': item['bpjs'],
+          'usia_menikah_pertama': item['usia_menikah_pertama'],
+          'pernikahan_ke': item['pernikahan_ke'],
+        }),
+      );
+      if (response.statusCode == 200) {
+        print('Data berhasil terkirim ke server.');
+      } else if (response.statusCode == 422) {
+        print('Kesalahan validasi: ${response.body}');
+      }
+    }
+  }
+
+  Future<void> saveAllDataPasienToServerUpdate(List itemAll) async {
+    final baseURL = Uri.parse(Api.pasienSync);
+    final token = getToken();
+
+    for (var item in itemAll) {
+      var response = await http.post(
+        baseURL,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // body: jsonEncode(dataAll),
+        body: jsonEncode({
+          'id': item['id'],
+          'nama': item['nama'],
+          'nik': item['nik'],
+          'no_kk': item['no_kk'],
+          'no_hp': item['no_hp'],
+          'nama_suami': item['nama_suami'],
+          'no_hp_suami': item['no_hp_suami'],
+          'alamat': item['alamat'],
+          'tanggal_lahir': item['tanggal_lahir'],
+          'desa_id': item['desa_id'],
+          'lat': item['lat'],
+          'long': item['long'],
+          'gol_darah': item['gol_darah'],
+          'rhesus': item['rhesus'],
+          'bpjs': item['bpjs'],
+          'usia_menikah_pertama': item['usia_menikah_pertama'],
+          'pernikahan_ke': item['pernikahan_ke'],
+        }),
+      );
+      if (response.statusCode == 200) {
+        print('Data berhasil terkirim ke server.');
+      } else if (response.statusCode == 422) {
+        print('Kesalahan validasi: ${response.body}');
+      }
+    }
   }
 
   Future<void> saveAllDataPasienToServer(var item, bool validasi) async {
@@ -249,7 +340,7 @@ class PasienController extends GetxController with CacheManager {
         }),
       );
       if (response.statusCode == 200) {
-        print('Data berhasil terkirim ke server.');
+        print('Data berhasil terkirim ke server 1.');
       } else if (response.statusCode == 422) {
         print('Kesalahan validasi: ${response.body}');
       }
@@ -281,15 +372,16 @@ class PasienController extends GetxController with CacheManager {
           'pernikahan_ke': item['pernikahan_ke'],
         }),
       );
+
       if (response.statusCode == 200) {
-        print('Data berhasil terkirim ke server.');
+        print('Data berhasil terkirim ke server 2');
       } else if (response.statusCode == 422) {
         print('Kesalahan validasi: ${response.body}');
       }
     }
   }
 
-  Future<bool> checkIdOnServer(int id) async {
+  Future<int> checkIdOnServer(int id) async {
     final baseURL = Uri.parse('${Api.pasien}/$id');
     final token = getToken();
     final response = await http.get(
@@ -302,11 +394,14 @@ class PasienController extends GetxController with CacheManager {
     );
 
     if (response.statusCode == 200) {
-      var data = jsonDecode(response.body)['data']['id'];
-      log('$data');
-      return true;
+      var checkId = jsonDecode(response.body)['data']['id'];
+      // log('id server: $checkId');
+      // log('nama server: ${jsonDecode(response.body)['data']['id']}');
+      return checkId;
+      // return true;
     } else {
-      return false;
+      return 0;
+      // return false;
     }
   }
 
