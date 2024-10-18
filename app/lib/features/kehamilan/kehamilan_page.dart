@@ -56,14 +56,16 @@ class KehamilanPage extends GetView<KehamilanController> {
         floatingActionButton: Obx(
           () => Visibility(
             // visible: controller.lahir.value != true ? true : false,
-            visible: controller.lahir.value == true &&
-                    controller.abortus.value == true
+            visible: controller.lahir.value != true &&
+                    controller.abortus.value != true
                 ? true
                 : false,
             // lahir = true / abortus = true -> button active
+
             child: FloatingActionButton(
-              onPressed: () {
-                Get.toNamed(Routes.KEHAMILANINPUT);
+              onPressed: () async {
+                // Get.toNamed(Routes.KEHAMILANINPUT);
+                print(await controller.getViewAbortus());
               },
               backgroundColor: Colors.blue,
               foregroundColor: Colors.white,

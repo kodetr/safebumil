@@ -347,58 +347,58 @@ class PemeriksaanInput1Page extends GetView<PemeriksaanInputController> {
                           PrefPemeriksaan.saveNamaPemeriksa2(value);
                         },
                       ),
-                      InputDecorator(
-                        decoration: const InputDecoration(
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(15),
-                            ),
-                          ),
-                        ),
-                        child: DropdownButtonHideUnderline(
-                          child: FutureBuilder(
-                              future: controller.getAllKader(),
-                              builder: (context, snapshot) => DropdownButton(
-                                    // value: controller.allKader,
-                                    hint: Obx(
-                                      () => controller.kader.value.isEmpty
-                                          ? Text(
-                                              'Pilih..',
-                                              style: blackTextStyle.copyWith(
-                                                fontWeight: medium,
-                                              ),
-                                            )
-                                          : Text(
-                                              controller.kader.value,
-                                              style: blackTextStyle.copyWith(
-                                                fontWeight: medium,
-                                              ),
-                                            ),
-                                    ),
-                                    isDense: true,
-                                    isExpanded: true,
-                                    items:
-                                        controller.allKader.map((Kader value) {
-                                      return DropdownMenuItem(
-                                        value: value,
-                                        child: Text(
-                                          '${value.nama}',
-                                          style: blackTextStyle.copyWith(
-                                            fontWeight: medium,
-                                          ),
-                                        ),
-                                      );
-                                    }).toList(),
-                                    onChanged: (val) async {
-                                      Kader k = val!;
-                                      controller.kader.value = k.nama!;
-                                      PrefPemeriksaan.saveIDKader(k.id!);
-                                      PrefPemeriksaan.saveNamaPemeriksa1(
-                                          k.nama!);
-                                    },
-                                  )),
-                        ),
-                      ),
+                      // InputDecorator(
+                      //   decoration: const InputDecoration(
+                      //     border: OutlineInputBorder(
+                      //       borderRadius: BorderRadius.all(
+                      //         Radius.circular(15),
+                      //       ),
+                      //     ),
+                      //   ),
+                      //   child: DropdownButtonHideUnderline(
+                      //     child: FutureBuilder(
+                      //         future: controller.getAllKader(),
+                      //         builder: (context, snapshot) => DropdownButton(
+                      //               // value: controller.allKader,
+                      //               hint: Obx(
+                      //                 () => controller.kader.value.isEmpty
+                      //                     ? Text(
+                      //                         'Pilih..',
+                      //                         style: blackTextStyle.copyWith(
+                      //                           fontWeight: medium,
+                      //                         ),
+                      //                       )
+                      //                     : Text(
+                      //                         controller.kader.value,
+                      //                         style: blackTextStyle.copyWith(
+                      //                           fontWeight: medium,
+                      //                         ),
+                      //                       ),
+                      //               ),
+                      //               isDense: true,
+                      //               isExpanded: true,
+                      //               items:
+                      //                   controller.allKader.map((Kader value) {
+                      //                 return DropdownMenuItem(
+                      //                   value: value,
+                      //                   child: Text(
+                      //                     '${value.nama}',
+                      //                     style: blackTextStyle.copyWith(
+                      //                       fontWeight: medium,
+                      //                     ),
+                      //                   ),
+                      //                 );
+                      //               }).toList(),
+                      //               onChanged: (val) async {
+                      //                 Kader k = val!;
+                      //                 controller.kader.value = k.nama!;
+                      //                 PrefPemeriksaan.saveIDKader(k.id!);
+                      //                 PrefPemeriksaan.saveNamaPemeriksa1(
+                      //                     k.nama!);
+                      //               },
+                      //             )),
+                      //   ),
+                      // ),
 
                       const SizedBox(
                         height: 30,

@@ -426,6 +426,15 @@ class KehamilanController extends GetxController with CacheManager {
     }
   }
 
+  Future<bool> getViewAbortus() async {
+    Database db = await database.db;
+
+    List<Map<String, dynamic>> item = await db.query(
+        'SELECT * FROM tbl_kehamilan WHERE pasien_id = ${await PrefPasien.readIDPasien()} ORDER BY id DESC LIMIT 1');
+    // print(item);
+    return item[0]['abortus'];
+  }
+
   @override
   void onInit() {
     getAll();
