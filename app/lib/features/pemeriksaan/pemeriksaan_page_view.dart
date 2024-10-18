@@ -274,9 +274,8 @@ class PemeriksaanPageView extends GetView<PemeriksaanController> {
                                                 ? snapshot.data!.map.toString()
                                                 : '',
                                             tfu: snapshot.data != null
-                                                ? snapshot.data!.tfu != 0
-                                                    ? snapshot.data!.tfu
-                                                    : 'Belum diketahu'
+                                                ? '${snapshot.data!.tfu}' ??
+                                                    'Belum diketahu'
                                                 : '',
                                             jumlah_janin: snapshot.data != null
                                                 ? snapshot.data!.jumlah_janin ??
@@ -299,8 +298,11 @@ class PemeriksaanPageView extends GetView<PemeriksaanController> {
                                                         .data !=
                                                     null
                                                 ? snapshot.data!
-                                                        .taksiran_berat_janin ??
-                                                    'Belum diketahu'
+                                                            .taksiran_berat_janin !=
+                                                        0
+                                                    ? snapshot.data!
+                                                        .taksiran_berat_janin
+                                                    : 'Belum diketahu'
                                                 : '',
                                             komplikasi_kehamilan: snapshot
                                                         .data !=
@@ -310,7 +312,7 @@ class PemeriksaanPageView extends GetView<PemeriksaanController> {
                                                     'Tidak ada'
                                                 : '',
                                             periksa_hb: snapshot.data != null
-                                                ? snapshot.data!.periksa_hb ??
+                                                ? '${snapshot.data!.periksa_hb}' ??
                                                     'Tidak diperiksa'
                                                 : '',
                                             periksa_protein_urin: snapshot
@@ -324,8 +326,11 @@ class PemeriksaanPageView extends GetView<PemeriksaanController> {
                                                         .data !=
                                                     null
                                                 ? snapshot.data!
-                                                        .periksa_reduksi_gula_darah ??
-                                                    'Tidak diperiksa'
+                                                            .periksa_reduksi_gula_darah !=
+                                                        0
+                                                    ? snapshot.data!
+                                                        .periksa_reduksi_gula_darah
+                                                    : 'Tidak diperiksa'
                                                 : '',
                                             periksa_hiv: snapshot.data != null
                                                 ? snapshot.data!.periksa_hiv ??
