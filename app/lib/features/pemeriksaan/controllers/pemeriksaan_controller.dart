@@ -28,14 +28,20 @@ class PemeriksaanController extends GetxController with CacheManager {
   RxList allKehamilan = <Kehamilan>[].obs;
   RxInt idPeriksa = 0.obs;
   RxBool abortusDanLahir = false.obs;
+  RxInt dataCount = 0.obs;
 
   Future<void> getAllPeriksa() async {
     Database db = await database.db;
 
-    List<Map<String, dynamic>> dataPeriksa = await db.query("tbl_periksa",
-        where: 'kehamilan_id=?',
-        orderBy: 'id DESC',
-        whereArgs: [await PrefKehamilan.readIdKehamilan()]);
+    List<Map<String, dynamic>> dataPeriksa = await db.query(
+      "tbl_periksa",
+      where: 'kehamilan_id=?',
+      whereArgs: [await PrefKehamilan.readIdKehamilan()],
+      orderBy: 'id DESC',
+    );
+
+    print('TTTTT: ${await PrefKehamilan.readIdKehamilan()}');
+    print('TTTTT: $dataPeriksa');
 
     if (dataPeriksa.isNotEmpty) {
       allPeriksa(List.generate(dataPeriksa.length, (i) {
@@ -248,22 +254,31 @@ class PemeriksaanController extends GetxController with CacheManager {
     }
   }
 
-  Future<Periksa> getPeriksaItem(int periksaId) async {
+  // Future<Periksa> getPeriksaItem(int periksaId) async {
+  //   Database db = await database.db;
+
+  //   List<Map<String, dynamic>> item =
+  //       await db.query("tbl_periksa", where: 'id=?', whereArgs: [periksaId]);
+
+  //   if (item.isNotEmpty) {
+  //     return Periksa(
+  //       tingkat_resiko: item[0]['tingkat_resiko'],
+  //       resiko_kspr: item[0]['resiko_kspr'],
+  //       tanggal_anc: item[0]['tanggal_anc'],
+  //       tanggal_anc_selanjutnya: item[0]['tanggal_anc_selanjutnya'],
+  //     );
+  //   } else {
+  //     return Periksa();
+  //   }
+  // }
+
+  Future<List<Map<String, dynamic>>> getPeriksaItem(int periksaId) async {
     Database db = await database.db;
 
     List<Map<String, dynamic>> item =
         await db.query("tbl_periksa", where: 'id=?', whereArgs: [periksaId]);
 
-    if (item.isNotEmpty) {
-      return Periksa(
-        tingkat_resiko: item[0]['tingkat_resiko'],
-        resiko_kspr: item[0]['resiko_kspr'],
-        tanggal_anc: item[0]['tanggal_anc'],
-        tanggal_anc_selanjutnya: item[0]['tanggal_anc_selanjutnya'],
-      );
-    } else {
-      return Periksa();
-    }
+    return item;
   }
 
   Future<Kehamilan> getKehamilan(int idKehamilan) async {
@@ -340,7 +355,9 @@ class PemeriksaanController extends GetxController with CacheManager {
 // -----------------------------------------------------------------------------------------
   Future<List<Periksa>> fetchPeriksaFromServer() async {
     isLoading.value = true;
-    final url = Uri.parse(Api.periksaAll);
+    final url =
+        Uri.parse('${Api.periksa}/${await PrefKehamilan.readIdKehamilan()}');
+    // final url = Uri.parse(Api.periksaAll);
     final token = getToken();
 
     try {
@@ -352,6 +369,7 @@ class PemeriksaanController extends GetxController with CacheManager {
           'Authorization': 'Bearer $token',
         },
       );
+      print(response.body);
       if (response.statusCode == 200) {
         final List<dynamic> jsonData = jsonDecode(response.body)['data'];
         return List.generate(jsonData.length, (i) {
@@ -689,6 +707,16 @@ class PemeriksaanController extends GetxController with CacheManager {
     } catch (e) {
       throw Exception('Jaringan Error : $e');
     }
+  }
+
+  Future<void> getCountData() async {
+    Database db = await database.db;
+    List<Map<String, dynamic>> item = await db.query('tbl_kehamilan',
+        where: 'pasien_id=?', whereArgs: [await PrefPasien.readIDPasien()]);
+
+    int count = item.length;
+    print(count);
+    dataCount.value = count;
   }
 
   @override

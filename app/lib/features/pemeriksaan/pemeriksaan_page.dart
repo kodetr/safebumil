@@ -15,6 +15,7 @@ class PemeriksaanPage extends GetView<PemeriksaanController> {
   Widget build(BuildContext context) {
     controller.getAllPeriksa();
     controller.getAbortusDanLahir();
+    controller.getCountData();
     return WillPopScope(
       onWillPop: () async {
         Get.toNamed(Routes.PASIEN);
@@ -59,9 +60,15 @@ class PemeriksaanPage extends GetView<PemeriksaanController> {
             visible: controller.abortusDanLahir.value == true ? false : true,
             child: FloatingActionButton(
               onPressed: () {
-                Get.toNamed(Routes.PEMERIKSAANINPUT1);
+                if (controller.dataCount.value > 0) {
+                  CustomSnackBar.showToast(
+                      context, "Tidak bisa tambah pemeriksaan");
+                } else {
+                  Get.toNamed(Routes.PEMERIKSAANINPUT1);
+                }
               },
-              backgroundColor: Colors.blue,
+              backgroundColor:
+                  (controller.dataCount.value) > 0 ? Colors.grey : Colors.blue,
               foregroundColor: Colors.white,
               child: const Icon(Icons.add),
             ),
@@ -125,7 +132,7 @@ class PemeriksaanPage extends GetView<PemeriksaanController> {
                 itemCount: controller.allPeriksa.length,
                 itemBuilder: (context, index) {
                   Periksa periksa = controller.allPeriksa[index];
-
+                  // print('object ${controller.allPeriksa.length}');
                   return ResultListExpenable(
                     widget: ExpansionTile(
                       textColor: Colors.white,
@@ -135,42 +142,57 @@ class PemeriksaanPage extends GetView<PemeriksaanController> {
                         top: BorderSide.none,
                       ),
                       leading: FutureBuilder(
-                        future: controller.getPeriksaItem(periksa.id!),
-                        builder: (context, snapshot) => Container(
-                          width: 50,
-                          height: 100,
-                          decoration: BoxDecoration(
-                            border: Border.all(width: 2),
-                            shape: BoxShape.circle,
-                            color: snapshot.data != null
-                                ? snapshot.data!.resiko_kspr == 'Rendah'
-                                    ? Colors.green[400]
-                                    : snapshot.data!.resiko_kspr == 'Tinggi'
-                                        ? Colors.yellow[800]
-                                        : snapshot.data!.resiko_kspr ==
-                                                'Sangat Tinggi'
-                                            ? Colors.red[400]
-                                            : Colors.grey[400]
-                                : null,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              FutureBuilder(
-                                future:
-                                    controller.getPeriksaDetail(periksa.id!),
-                                builder: (context, snapshot) => Text(
-                                    '${snapshot.data != null ? snapshot.data!.kunjungan : ''}'),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                          future: controller.getPeriksaItem(periksa.id!),
+                          builder: (context, snapshot) {
+                            if (snapshot.connectionState ==
+                                ConnectionState.waiting) {
+                              return const CircularProgressIndicator();
+                            } else if (snapshot.hasError) {
+                              return Container();
+                            } else if (!snapshot.hasData ||
+                                snapshot.data == null) {
+                              return const Text(
+                                  'Tidak ada data'); // Check if data is null or doesn't exist
+                            } else {
+                              return Container(
+                                width: 50,
+                                height: 100,
+                                decoration: BoxDecoration(
+                                  border: Border.all(width: 2),
+                                  shape: BoxShape.circle,
+                                  color: snapshot.data != null
+                                      ? snapshot.data![0]['resiko_kspr'] ==
+                                              'Rendah'
+                                          ? Colors.green[400]
+                                          : snapshot.data![0]['resiko_kspr'] ==
+                                                  'Tinggi'
+                                              ? Colors.yellow[800]
+                                              : snapshot.data![0]
+                                                          ['resiko_kspr'] ==
+                                                      'Sangat Tinggi'
+                                                  ? Colors.red[400]
+                                                  : Colors.grey[400]
+                                      : null,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: <Widget>[
+                                    FutureBuilder(
+                                      future: controller
+                                          .getPeriksaDetail(periksa.id!),
+                                      builder: (context, snapshot) => Text(
+                                          '${snapshot.data != null ? snapshot.data!.kunjungan : ''}'),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }
+                          }),
                       title: FutureBuilder(
                         future: controller.getPeriksaItem(periksa.id!),
                         builder: (context, snapshot) => Text(
-                          'KSPR [ ${snapshot.data != null ? snapshot.data!.resiko_kspr : ''} ]',
+                          'KSPR [ ${snapshot.data != null ? snapshot.data![0]['resiko_kspr'] : ''} ]',
                           style: blackTextStyle.copyWith(
                             fontSize: 12,
                             fontWeight: black,
@@ -202,128 +224,72 @@ class PemeriksaanPage extends GetView<PemeriksaanController> {
                                   'Tidak ada data'); // Check if data is null or doesn't exist
                             } else {
                               return ResultPeriksa(
-                                usia_kehamilan: snapshot.data != null
-                                    ? '${snapshot.data!.usia_kehamilan.toString()} Bulan'
-                                    : '',
-                                trimester: snapshot.data != null
-                                    ? snapshot.data!.trimester.toString()
-                                    : '',
-                                kunjungan: snapshot.data != null
-                                    ? '${snapshot.data!.kunjungan}'.toString()
-                                    : '',
-                                tanggal_anc: snapshot.data != null
-                                    ? snapshot.data!.tanggal_anc.toString()
-                                    : '',
-                                tanggal_anc_selanjutnya: snapshot.data != null
-                                    ? snapshot.data!.tanggal_anc_selanjutnya
-                                        .toString()
-                                    : '',
-                                diperiksa_oleh: snapshot.data != null
-                                    ? snapshot.data!.diperiksa_oleh.toString()
-                                    : '',
-                                bb_sekarang: snapshot.data != null
-                                    ? snapshot.data!.bb_sekarang.toString()
-                                    : '',
-                                status_gizi: snapshot.data != null
-                                    ? snapshot.data!.status_gizi.toString()
-                                    : '',
-                                pemeriksaan_fisik: snapshot.data != null
-                                    ? snapshot.data!.pemeriksaan_fisik ??
-                                        'Normal'
-                                    : '',
-                                nadi: snapshot.data != null
-                                    ? snapshot.data!.nadi.toString()
-                                    : '',
-                                respiratory_rate: snapshot.data != null
-                                    ? snapshot.data!.respiratory_rate.toString()
-                                    : '',
-                                suhu_badan: snapshot.data != null
-                                    ? snapshot.data!.suhu_badan.toString()
-                                    : '',
-                                td_sis: snapshot.data != null
-                                    ? snapshot.data!.td_sis.toString()
-                                    : '',
-                                td_dias: snapshot.data != null
-                                    ? snapshot.data!.td_dias.toString()
-                                    : '',
-                                map: snapshot.data != null
-                                    ? snapshot.data!.map.toString()
-                                    : '',
-                                tfu: snapshot.data != null
-                                    ? '${snapshot.data!.tfu}' ??
-                                        'Belum diketahui'
-                                    : '',
-                                jumlah_janin: snapshot.data != null
-                                    ? '${snapshot.data!.jumlah_janin}' ??
-                                        'Belum diketahui'
-                                    : '',
-                                kepala_masuk_pap: snapshot.data != null
-                                    ? snapshot.data!.kepala_masuk_pap ??
-                                        'Belum diketahui'
-                                    : '',
-                                detak_jantung_janin: snapshot.data != null
-                                    ? snapshot.data!.detak_jantung_janin ??
-                                        'Belum diketahui'
-                                    : '',
-                                taksiran_berat_janin: snapshot.data != null
-                                    ? snapshot.data!.taksiran_berat_janin != 0
-                                        ? snapshot.data!.taksiran_berat_janin
-                                        : 'Belum diketahui'
-                                    : '',
-                                komplikasi_kehamilan: snapshot.data != null
-                                    ? snapshot.data!.komplikasi_kehamilan ??
-                                        'Tidak ada'
-                                    : '',
-                                periksa_hb: snapshot.data != null
-                                    ? '${snapshot.data!.periksa_hb}' ??
-                                        'Tidak diperiksa'
-                                    : '',
-                                periksa_protein_urin: snapshot.data != null
-                                    ? snapshot.data!.periksa_protein_urin ??
-                                        'Tidak diperiksa'
-                                    : '',
-                                periksa_reduksi_gula_darah: snapshot.data !=
-                                        null
-                                    ? snapshot.data!
-                                                .periksa_reduksi_gula_darah !=
-                                            0
-                                        ? snapshot
-                                            .data!.periksa_reduksi_gula_darah
-                                        : 'Tidak diperiksa'
-                                    : '',
-                                periksa_hiv: snapshot.data != null
-                                    ? snapshot.data!.periksa_hiv ??
-                                        'Tidak diperiksa'
-                                    : '',
-                                periksa_sifilis: snapshot.data != null
-                                    ? snapshot.data!.periksa_sifilis ??
-                                        'Tidak diperiksa'
-                                    : '',
-                                periksa_hbsag: snapshot.data != null
-                                    ? snapshot.data!.periksa_hbsag ??
-                                        'Tidak diperiksa'
-                                    : '',
-                                periksa_malaria: snapshot.data != null
-                                    ? snapshot.data!.periksa_malaria ??
-                                        'Tidak diperiksa'
-                                    : '',
-                                periksa_tbc: snapshot.data != null
-                                    ? snapshot.data!.periksa_tbc ??
-                                        'Tidak diperiksa'
-                                    : '',
-                                usg: snapshot.data != null
-                                    ? snapshot.data!.usg ?? 'Tidak diperiksa'
-                                    : '',
-                                letak_janin: snapshot.data != null
-                                    ? '${snapshot.data!.letak_janin}' ??
-                                        'Tidak diperiksa'
-                                    : '',
-                                diagnosa: snapshot.data != null
-                                    ? snapshot.data!.diagnosa.toString()
-                                    : '',
-                                keluhan_ibu: snapshot.data != null
-                                    ? snapshot.data!.keluhan_ibu.toString()
-                                    : '',
+                                usia_kehamilan:
+                                    '${snapshot.data!.usia_kehamilan.toString()} Bulan',
+                                trimester: snapshot.data!.trimester ?? '',
+                                kunjungan: '${snapshot.data!.kunjungan}',
+                                tanggal_anc: snapshot.data!.tanggal_anc ?? '',
+                                tanggal_anc_selanjutnya:
+                                    snapshot.data!.tanggal_anc_selanjutnya ??
+                                        '',
+                                diperiksa_oleh:
+                                    snapshot.data!.diperiksa_oleh ?? '',
+                                bb_sekarang:
+                                    snapshot.data!.bb_sekarang.toString(),
+                                status_gizi:
+                                    snapshot.data!.status_gizi.toString(),
+                                pemeriksaan_fisik:
+                                    snapshot.data!.pemeriksaan_fisik ??
+                                        'Normal',
+                                nadi: snapshot.data!.nadi.toString(),
+                                respiratory_rate:
+                                    snapshot.data!.respiratory_rate.toString(),
+                                suhu_badan:
+                                    snapshot.data!.suhu_badan.toString(),
+                                td_sis: snapshot.data!.td_sis.toString(),
+                                td_dias: snapshot.data!.td_dias.toString(),
+                                map: snapshot.data!.map.toString(),
+                                tfu: snapshot.data!.tfu ?? 'Belum diketahui',
+                                jumlah_janin: snapshot.data!.jumlah_janin ??
+                                    'Belum diketahui',
+                                kepala_masuk_pap:
+                                    snapshot.data!.kepala_masuk_pap ??
+                                        'Belum diketahui',
+                                detak_jantung_janin:
+                                    snapshot.data!.detak_jantung_janin ??
+                                        'Belum diketahui',
+                                taksiran_berat_janin:
+                                    snapshot.data!.taksiran_berat_janin ??
+                                        'Belum diketahui',
+                                komplikasi_kehamilan:
+                                    snapshot.data!.komplikasi_kehamilan ??
+                                        'Tidak ada',
+                                periksa_hb: snapshot.data!.periksa_hb ??
+                                    'Tidak diperiksa',
+                                periksa_protein_urin:
+                                    snapshot.data!.periksa_protein_urin ??
+                                        'Tidak diperiksa',
+                                periksa_reduksi_gula_darah:
+                                    snapshot.data!.periksa_reduksi_gula_darah ??
+                                        'Tidak diperiksa',
+                                periksa_hiv: snapshot.data!.periksa_hiv ??
+                                    'Tidak diperiksa',
+                                periksa_sifilis:
+                                    snapshot.data!.periksa_sifilis ??
+                                        'Tidak diperiksa',
+                                periksa_hbsag: snapshot.data!.periksa_hbsag ??
+                                    'Tidak diperiksa',
+                                periksa_malaria:
+                                    snapshot.data!.periksa_malaria ??
+                                        'Tidak diperiksa',
+                                periksa_tbc: snapshot.data!.periksa_tbc ??
+                                    'Tidak diperiksa',
+                                usg: snapshot.data!.usg ?? 'Tidak diperiksa',
+                                letak_janin: snapshot.data!.letak_janin ??
+                                    'Tidak diperiksa',
+                                diagnosa: snapshot.data!.diagnosa.toString(),
+                                keluhan_ibu:
+                                    snapshot.data!.keluhan_ibu.toString(),
                                 title_button: 'Pemeriksaan Detail',
                                 onTap: () async {
                                   await PrefPemeriksaan.saveIDPeriksa(
