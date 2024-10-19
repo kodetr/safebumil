@@ -19,6 +19,7 @@ class KehamilanController extends GetxController with CacheManager {
   SQLHelper database = SQLHelper.instance;
   RxBool lahir = false.obs;
   RxBool abortus = false.obs;
+  RxInt dataCount = 0.obs;
 
   Future<void> getAll() async {
     Database db = await database.db;
@@ -426,13 +427,40 @@ class KehamilanController extends GetxController with CacheManager {
     }
   }
 
-  Future<bool> getViewAbortus() async {
+  Future<void> getCountData() async {
+    Database db = await database.db;
+    List<Map<String, dynamic>> item = await db.query('tbl_kehamilan',
+        where: 'pasien_id=?', whereArgs: [await PrefPasien.readIDPasien()]);
+
+    int count = item.length;
+    print(count);
+    dataCount.value = count;
+  }
+
+  Future<int> getViewAbortus() async {
     Database db = await database.db;
 
-    List<Map<String, dynamic>> item = await db.query(
-        'SELECT * FROM tbl_kehamilan WHERE pasien_id = ${await PrefPasien.readIDPasien()} ORDER BY id DESC LIMIT 1');
+    List<Map<String, dynamic>> item = await db.query('tbl_kehamilan',
+        where: 'pasien_id=?',
+        whereArgs: [await PrefPasien.readIDPasien()],
+        orderBy: 'id DESC',
+        limit: 1);
+
     // print(item);
-    return item[0]['abortus'];
+    return int.parse(item[0]['abortus']);
+  }
+
+  Future<int> getViewKelahiran() async {
+    Database db = await database.db;
+
+    List<Map<String, dynamic>> item = await db.query('tbl_kehamilan',
+        where: 'pasien_id=?',
+        whereArgs: [await PrefPasien.readIDPasien()],
+        orderBy: 'id DESC',
+        limit: 1);
+
+    // print(item);
+    return int.parse(item[0]['lahir']);
   }
 
   @override
@@ -440,6 +468,7 @@ class KehamilanController extends GetxController with CacheManager {
     getAll();
     getAbortus();
     getLahir();
+    // getCountData();
     super.onInit();
   }
 }

@@ -16,6 +16,7 @@ class KehamilanPage extends GetView<KehamilanController> {
   Widget build(BuildContext context) {
     controller.getLahir();
     controller.getAbortus();
+    controller.getCountData();
     return WillPopScope(
       onWillPop: () async {
         Get.toNamed(Routes.PASIEN);
@@ -53,25 +54,34 @@ class KehamilanPage extends GetView<KehamilanController> {
             ),
           ],
         ),
-        floatingActionButton: Obx(
-          () => Visibility(
-            // visible: controller.lahir.value != true ? true : false,
-            visible: controller.lahir.value != true &&
-                    controller.abortus.value != true
-                ? true
-                : false,
-            // lahir = true / abortus = true -> button active
 
-            child: FloatingActionButton(
-              onPressed: () async {
-                // Get.toNamed(Routes.KEHAMILANINPUT);
-                print(await controller.getViewAbortus());
-              },
-              backgroundColor: Colors.blue,
-              foregroundColor: Colors.white,
-              child: const Icon(Icons.add),
-            ),
-          ),
+        floatingActionButton: Obx(
+          () {
+            return Visibility(
+              // visible: controller.lahir.value != true ? true : false,
+              visible: controller.lahir.value != true &&
+                      controller.abortus.value != true
+                  ? true
+                  : false,
+              // lahir = true / abortus = true -> button active
+
+              child: FloatingActionButton(
+                onPressed: () async {
+                  if (controller.dataCount.value > 0) {
+                    CustomSnackBar.showToast(
+                        context, "Tidak bisa tambah kehamilan");
+                  } else {
+                    Get.toNamed(Routes.KEHAMILANINPUT);
+                  }
+                },
+                backgroundColor: (controller.dataCount.value) > 0
+                    ? Colors.grey
+                    : Colors.blue,
+                foregroundColor: Colors.white,
+                child: const Icon(Icons.add),
+              ),
+            );
+          },
         ),
 
         // floatingActionButton: FutureBuilder(

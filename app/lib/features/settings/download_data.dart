@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:app/core/util/cache_manager.dart';
 import 'package:app/features/auth/services/sync_all.dart';
 import 'package:flutter/cupertino.dart';
@@ -44,12 +46,13 @@ class _DownloadDataState extends State<DownloadData> {
         children: [
           // _buildListItem(context, 0, 'Kecamatan'),
           // _buildListItem(context, 1, 'Desa'),
-          _buildListItem(context, 0, 'Kader'),
+          // _buildListItem(context, 0, 'Kader'),
           // _buildListItem(context, 3, 'Puskesmas'),
-          _buildListItem(context, 1, 'Pasien'),
-          _buildListItem(context, 2, 'Kehamilan'),
-          _buildListItem(context, 3, 'Periksa'),
-          _buildListItem(context, 4, 'Periksa Detail'),
+          _buildListItem(context, 0, 'Pasien'),
+          _buildListItem(context, 1, 'Kehamilan'),
+          _buildListItem(context, 2, 'Periksa'),
+          _buildListItem(context, 3, 'Periksa Detail'),
+          // _buildListItem(context, 0, 'Download data dari server'),
         ],
       ),
 
@@ -91,26 +94,42 @@ class _DownloadDataState extends State<DownloadData> {
                 // } else if (index == 1) {
                 //   await getData
                 //       .saveDesaToSQLite(await getData.fetchDesaFromServer());
+                // if (index == 0) {
+                //   await getData
+                //       .saveKaderToSQLite(await getData.fetchKaderFromServer());
+                // } else if (index == 3) {
+                //   await getData.savePuskesmasToSQLite(
+                //       await getData.fetchPuskesmasFromServer());
+                // } else
                 if (index == 0) {
-                  await getData
-                      .saveKaderToSQLite(await getData.fetchKaderFromServer());
-                  // } else if (index == 3) {
-                  //   await getData.savePuskesmasToSQLite(
-                  //       await getData.fetchPuskesmasFromServer());
-                  // } else
-                } else if (index == 1) {
                   await getData.savePasienToSQLite(
                       await getData.fetchPasienFromServer());
-                } else if (index == 2) {
+                } else if (index == 1) {
                   await getData.saveKehamilanToSQLite(
                       await getData.fetchKehamilanFromServer());
-                } else if (index == 3) {
+                } else if (index == 2) {
                   await getData.savePeriksaToSQLite(
                       await getData.fetchPeriksaFromServer());
-                } else if (index == 4) {
+                } else if (index == 3) {
                   await getData.savePeriksaDetailToSQLite(
                       await getData.fetchPeriksaDetailFromServer());
                 }
+                // if (index == 0) {
+                //   await getData.savePasienToSQLite(
+                //       await getData.fetchPasienFromServer());
+                //   print('jalankan 1');
+                //   await Future.delayed(const Duration(seconds: 1));
+                //   await getData.saveKehamilanToSQLite(
+                //       await getData.fetchKehamilanFromServer());
+                //   print('jalankan 2');
+                //   await Future.delayed(const Duration(seconds: 1));
+                //   await getData.savePeriksaToSQLite(
+                //       await getData.fetchPeriksaFromServer());
+                //   print('jalankan 3');
+                //   await Future.delayed(const Duration(seconds: 1));
+                //   await getData.savePeriksaDetailToSQLite(
+                //       await getData.fetchPeriksaDetailFromServer());
+                // }
               },
               onCancel: downloadController.stopDownload,
               onOpen: downloadController.openDownload,
@@ -416,7 +435,7 @@ class ProgressIndicatorWidget extends StatelessWidget {
       aspectRatio: 1,
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: downloadProgress),
-        duration: const Duration(milliseconds: 200),
+        duration: const Duration(milliseconds: 500),
         builder: (context, progress, child) {
           return CircularProgressIndicator(
             backgroundColor: isDownloading
